@@ -201,6 +201,7 @@ footer { margin-top: 3rem; color: var(--muted); font-size: 0.85rem; }
     var P = data.presets;
     if (P.styles[saved.style]) s.style = saved.style;
     if (P.methods[saved.method]) s.method = saved.method;
+    if (saved.oven === 'gas') saved.oven = 'wood'; // renamed from 'gas'
     if (P.ovens[saved.oven]) s.oven = saved.oven;
     if (UNITS[saved.units]) s.units = saved.units;
     if (data.yeast.types[saved.yeastType]) s.yeastType = saved.yeastType;

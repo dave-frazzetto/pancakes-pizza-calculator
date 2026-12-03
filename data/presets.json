@@ -1,319 +1,1908 @@
 {
-  "note": "One entry per style.method.oven. Each slider: default, min, max, step (metric: %, g, cm, hours, C) and a note giving the source or 'estimate'. Percentages are of total flour unless noted. Range narrowing (rules.json rangeNarrowing, all 'estimate' except the Neapolitan oven rules from the SDD): gas/wood Neapolitan has no oil or sugar (fixed at 0); home oven lowers hydration max (Neapolitan -5 SDD, New York and Roman -3 est.); gas/wood lowers sugar max by 1 point for New York, Roman and teglia (est.: sugar scorches at high heat); biga raises the hydration min by 3 points (est.: a stiff biga leaves too little water for the final dough); biga and poolish cap the final-dough time at 48 h (est.: the preferment already adds fermentation).",
-  "styles": {"neapolitan": "Neapolitan", "newyork": "New York", "roman": "Roman", "teglia": "Al taglio (teglia)"},
-  "methods": {"direct": "Direct", "biga": "Biga", "poolish": "Poolish"},
-  "ovens": {"home": "Home oven", "gas": "Gas / wood oven"},
-  "defaultSelection": {"style": "neapolitan", "method": "direct", "oven": "home", "note": "Selection shown on first visit: Neapolitan direct, home oven (estimate: SDD use case 'I want 4 Neapolitan pizzas of 250 g each' with a domestic oven)."},
+  "note": "One entry per style.method.oven. Each slider: default, min, max, step (metric: %, g, cm, hours, C) and a note giving the source or 'estimate'. Percentages are of total flour unless noted. Range narrowing (rules.json rangeNarrowing, all 'estimate' except the Neapolitan oven rules from the SDD): wood-fired Neapolitan has no oil or sugar (fixed at 0); hydration max is 100% for every preset (final dough); wood-fired lowers sugar max by 1 point for New York, Roman and teglia (est.: sugar scorches at high heat); biga raises the hydration min by 3 points (est.: a stiff biga leaves too little water for the final dough); biga and poolish cap the final-dough time at 48 h (est.: the preferment already adds fermentation).",
+  "styles": {
+    "neapolitan": "Neapolitan",
+    "newyork": "New York",
+    "roman": "Roman",
+    "teglia": "Al taglio (teglia)"
+  },
+  "methods": {
+    "direct": "Direct",
+    "biga": "Biga",
+    "poolish": "Poolish"
+  },
+  "ovens": {
+    "home": "Home oven",
+    "wood": "Wood oven"
+  },
+  "defaultSelection": {
+    "style": "neapolitan",
+    "method": "direct",
+    "oven": "home",
+    "note": "Selection shown on first visit: Neapolitan direct, home oven (estimate: SDD use case 'I want 4 Neapolitan pizzas of 250 g each' with a domestic oven)."
+  },
   "presets": {
     "neapolitan.direct.home": {
-      "hydration": {"default": 62, "min": 55, "max": 65, "step": 0.5, "note": "SDD table says 62% home vs 60% gas/wood (prose says home gets ~2 pts less; table is the approved value). Max 5 pts lower in home oven (SDD)."},
-      "salt": {"default": 2.8, "min": 2.0, "max": 3.2, "step": 0.1, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "oil": {"default": 0, "min": 0, "max": 3, "step": 0.5, "note": "SDD defaults table"},
-      "sugar": {"default": 1, "min": 0, "max": 3, "step": 0.5, "note": "SDD oven rule: +1% sugar in home oven"},
-      "pizzas": {"default": 4, "min": 1, "max": 20, "step": 1, "note": "estimate"},
-      "ballWeight": {"default": 250, "min": 200, "max": 300, "step": 5, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "time": {"default": 24, "min": 4, "max": 72, "step": 1, "note": "hours; SDD defaults table; SDD slider ranges (est.)"},
-      "temp": {"default": 20, "min": 3, "max": 30, "step": 0.5, "note": "C; SDD defaults table; SDD slider ranges (est.)"}
+      "hydration": {
+        "default": 62,
+        "min": 55,
+        "max": 100,
+        "step": 0.5,
+        "note": "SDD table says 62% home vs 60% wood-fired (prose says home gets ~2 pts less; table is the approved value)."
+      },
+      "salt": {
+        "default": 2.8,
+        "min": 2.0,
+        "max": 3.2,
+        "step": 0.1,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "oil": {
+        "default": 0,
+        "min": 0,
+        "max": 3,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "sugar": {
+        "default": 1,
+        "min": 0,
+        "max": 3,
+        "step": 0.5,
+        "note": "SDD oven rule: +1% sugar in home oven"
+      },
+      "pizzas": {
+        "default": 4,
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "note": "estimate"
+      },
+      "ballWeight": {
+        "default": 250,
+        "min": 200,
+        "max": 300,
+        "step": 5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "time": {
+        "default": 24,
+        "min": 4,
+        "max": 72,
+        "step": 1,
+        "note": "hours; SDD defaults table; SDD slider ranges (est.)"
+      },
+      "temp": {
+        "default": 20,
+        "min": 3,
+        "max": 30,
+        "step": 0.5,
+        "note": "C; SDD defaults table; SDD slider ranges (est.)"
+      }
     },
-    "neapolitan.direct.gas": {
-      "hydration": {"default": 60, "min": 55, "max": 70, "step": 0.5, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "salt": {"default": 2.8, "min": 2.0, "max": 3.2, "step": 0.1, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "oil": {"default": 0, "min": 0, "max": 0, "step": 0.5, "note": "SDD oven rule: no oil or sugar in Neapolitan for gas/wood (fixed at 0)"},
-      "sugar": {"default": 0, "min": 0, "max": 0, "step": 0.5, "note": "SDD oven rule: no oil or sugar in Neapolitan for gas/wood (fixed at 0)"},
-      "pizzas": {"default": 4, "min": 1, "max": 20, "step": 1, "note": "estimate"},
-      "ballWeight": {"default": 250, "min": 200, "max": 300, "step": 5, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "time": {"default": 24, "min": 4, "max": 72, "step": 1, "note": "hours; SDD defaults table; SDD slider ranges (est.)"},
-      "temp": {"default": 20, "min": 3, "max": 30, "step": 0.5, "note": "C; SDD defaults table; SDD slider ranges (est.)"}
+    "neapolitan.direct.wood": {
+      "hydration": {
+        "default": 60,
+        "min": 55,
+        "max": 100,
+        "step": 0.5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "salt": {
+        "default": 2.8,
+        "min": 2.0,
+        "max": 3.2,
+        "step": 0.1,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "oil": {
+        "default": 0,
+        "min": 0,
+        "max": 0,
+        "step": 0.5,
+        "note": "SDD oven rule: no oil or sugar in Neapolitan for wood-fired (fixed at 0)"
+      },
+      "sugar": {
+        "default": 0,
+        "min": 0,
+        "max": 0,
+        "step": 0.5,
+        "note": "SDD oven rule: no oil or sugar in Neapolitan for wood-fired (fixed at 0)"
+      },
+      "pizzas": {
+        "default": 4,
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "note": "estimate"
+      },
+      "ballWeight": {
+        "default": 250,
+        "min": 200,
+        "max": 300,
+        "step": 5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "time": {
+        "default": 24,
+        "min": 4,
+        "max": 72,
+        "step": 1,
+        "note": "hours; SDD defaults table; SDD slider ranges (est.)"
+      },
+      "temp": {
+        "default": 20,
+        "min": 3,
+        "max": 30,
+        "step": 0.5,
+        "note": "C; SDD defaults table; SDD slider ranges (est.)"
+      }
     },
     "neapolitan.biga.home": {
-      "hydration": {"default": 62, "min": 58, "max": 65, "step": 0.5, "note": "SDD table says 62% home vs 60% gas/wood (prose says home gets ~2 pts less; table is the approved value). Max 5 pts lower in home oven (SDD).; biga min 3 pts higher (estimate)"},
-      "salt": {"default": 2.8, "min": 2.0, "max": 3.2, "step": 0.1, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "oil": {"default": 0, "min": 0, "max": 3, "step": 0.5, "note": "SDD defaults table"},
-      "sugar": {"default": 1, "min": 0, "max": 3, "step": 0.5, "note": "SDD oven rule: +1% sugar in home oven"},
-      "pizzas": {"default": 4, "min": 1, "max": 20, "step": 1, "note": "estimate"},
-      "ballWeight": {"default": 250, "min": 200, "max": 300, "step": 5, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "prefShare": {"default": 50, "min": 30, "max": 100, "step": 5, "note": "% of total flour; SDD biga table"},
-      "prefHydration": {"default": 50, "min": 44, "max": 55, "step": 1, "note": "SDD biga table"},
-      "prefTime": {"default": 16, "min": 12, "max": 48, "step": 1, "note": "hours; SDD 16 h at 17 C; range estimate"},
-      "prefTemp": {"default": 17, "min": 4, "max": 22, "step": 0.5, "note": "C; SDD; range estimate"},
-      "time": {"default": 8, "min": 4, "max": 48, "step": 1, "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"},
-      "temp": {"default": 20, "min": 3, "max": 30, "step": 0.5, "note": "final dough C; SDD biga/poolish table"}
+      "hydration": {
+        "default": 62,
+        "min": 58,
+        "max": 100,
+        "step": 0.5,
+        "note": "SDD table says 62% home vs 60% wood-fired (prose says home gets ~2 pts less; table is the approved value).; biga min 3 pts higher (estimate)"
+      },
+      "salt": {
+        "default": 2.8,
+        "min": 2.0,
+        "max": 3.2,
+        "step": 0.1,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "oil": {
+        "default": 0,
+        "min": 0,
+        "max": 3,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "sugar": {
+        "default": 1,
+        "min": 0,
+        "max": 3,
+        "step": 0.5,
+        "note": "SDD oven rule: +1% sugar in home oven"
+      },
+      "pizzas": {
+        "default": 4,
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "note": "estimate"
+      },
+      "ballWeight": {
+        "default": 250,
+        "min": 200,
+        "max": 300,
+        "step": 5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "prefShare": {
+        "default": 50,
+        "min": 30,
+        "max": 100,
+        "step": 5,
+        "note": "% of total flour; SDD biga table"
+      },
+      "prefHydration": {
+        "default": 50,
+        "min": 44,
+        "max": 55,
+        "step": 1,
+        "note": "SDD biga table"
+      },
+      "prefTime": {
+        "default": 16,
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "note": "hours; SDD 16 h at 17 C; range estimate"
+      },
+      "prefTemp": {
+        "default": 17,
+        "min": 4,
+        "max": 22,
+        "step": 0.5,
+        "note": "C; SDD; range estimate"
+      },
+      "time": {
+        "default": 8,
+        "min": 4,
+        "max": 48,
+        "step": 1,
+        "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"
+      },
+      "temp": {
+        "default": 20,
+        "min": 3,
+        "max": 30,
+        "step": 0.5,
+        "note": "final dough C; SDD biga/poolish table"
+      }
     },
-    "neapolitan.biga.gas": {
-      "hydration": {"default": 60, "min": 58, "max": 70, "step": 0.5, "note": "SDD defaults table; SDD slider ranges (est.); biga min 3 pts higher (estimate)"},
-      "salt": {"default": 2.8, "min": 2.0, "max": 3.2, "step": 0.1, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "oil": {"default": 0, "min": 0, "max": 0, "step": 0.5, "note": "SDD oven rule: no oil or sugar in Neapolitan for gas/wood (fixed at 0)"},
-      "sugar": {"default": 0, "min": 0, "max": 0, "step": 0.5, "note": "SDD oven rule: no oil or sugar in Neapolitan for gas/wood (fixed at 0)"},
-      "pizzas": {"default": 4, "min": 1, "max": 20, "step": 1, "note": "estimate"},
-      "ballWeight": {"default": 250, "min": 200, "max": 300, "step": 5, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "prefShare": {"default": 50, "min": 30, "max": 100, "step": 5, "note": "% of total flour; SDD biga table"},
-      "prefHydration": {"default": 50, "min": 44, "max": 55, "step": 1, "note": "SDD biga table"},
-      "prefTime": {"default": 16, "min": 12, "max": 48, "step": 1, "note": "hours; SDD 16 h at 17 C; range estimate"},
-      "prefTemp": {"default": 17, "min": 4, "max": 22, "step": 0.5, "note": "C; SDD; range estimate"},
-      "time": {"default": 8, "min": 4, "max": 48, "step": 1, "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"},
-      "temp": {"default": 20, "min": 3, "max": 30, "step": 0.5, "note": "final dough C; SDD biga/poolish table"}
+    "neapolitan.biga.wood": {
+      "hydration": {
+        "default": 60,
+        "min": 58,
+        "max": 100,
+        "step": 0.5,
+        "note": "SDD defaults table; SDD slider ranges (est.); biga min 3 pts higher (estimate)"
+      },
+      "salt": {
+        "default": 2.8,
+        "min": 2.0,
+        "max": 3.2,
+        "step": 0.1,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "oil": {
+        "default": 0,
+        "min": 0,
+        "max": 0,
+        "step": 0.5,
+        "note": "SDD oven rule: no oil or sugar in Neapolitan for wood-fired (fixed at 0)"
+      },
+      "sugar": {
+        "default": 0,
+        "min": 0,
+        "max": 0,
+        "step": 0.5,
+        "note": "SDD oven rule: no oil or sugar in Neapolitan for wood-fired (fixed at 0)"
+      },
+      "pizzas": {
+        "default": 4,
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "note": "estimate"
+      },
+      "ballWeight": {
+        "default": 250,
+        "min": 200,
+        "max": 300,
+        "step": 5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "prefShare": {
+        "default": 50,
+        "min": 30,
+        "max": 100,
+        "step": 5,
+        "note": "% of total flour; SDD biga table"
+      },
+      "prefHydration": {
+        "default": 50,
+        "min": 44,
+        "max": 55,
+        "step": 1,
+        "note": "SDD biga table"
+      },
+      "prefTime": {
+        "default": 16,
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "note": "hours; SDD 16 h at 17 C; range estimate"
+      },
+      "prefTemp": {
+        "default": 17,
+        "min": 4,
+        "max": 22,
+        "step": 0.5,
+        "note": "C; SDD; range estimate"
+      },
+      "time": {
+        "default": 8,
+        "min": 4,
+        "max": 48,
+        "step": 1,
+        "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"
+      },
+      "temp": {
+        "default": 20,
+        "min": 3,
+        "max": 30,
+        "step": 0.5,
+        "note": "final dough C; SDD biga/poolish table"
+      }
     },
     "neapolitan.poolish.home": {
-      "hydration": {"default": 62, "min": 55, "max": 65, "step": 0.5, "note": "SDD table says 62% home vs 60% gas/wood (prose says home gets ~2 pts less; table is the approved value). Max 5 pts lower in home oven (SDD)."},
-      "salt": {"default": 2.8, "min": 2.0, "max": 3.2, "step": 0.1, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "oil": {"default": 0, "min": 0, "max": 3, "step": 0.5, "note": "SDD defaults table"},
-      "sugar": {"default": 1, "min": 0, "max": 3, "step": 0.5, "note": "SDD oven rule: +1% sugar in home oven"},
-      "pizzas": {"default": 4, "min": 1, "max": 20, "step": 1, "note": "estimate"},
-      "ballWeight": {"default": 250, "min": 200, "max": 300, "step": 5, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "prefShare": {"default": 30, "min": 20, "max": 50, "step": 5, "note": "% of total flour; SDD poolish table"},
-      "prefHydration": {"default": 100, "min": 100, "max": 100, "step": 1, "note": "fixed at 100% (SDD)"},
-      "prefTime": {"default": 12, "min": 2, "max": 24, "step": 1, "note": "hours; SDD 12 h at 18 C; range estimate (SDD mentions 2 h)"},
-      "prefTemp": {"default": 18, "min": 4, "max": 25, "step": 0.5, "note": "C; SDD; range estimate"},
-      "time": {"default": 8, "min": 4, "max": 48, "step": 1, "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"},
-      "temp": {"default": 20, "min": 3, "max": 30, "step": 0.5, "note": "final dough C; SDD biga/poolish table"}
+      "hydration": {
+        "default": 62,
+        "min": 55,
+        "max": 100,
+        "step": 0.5,
+        "note": "SDD table says 62% home vs 60% wood-fired (prose says home gets ~2 pts less; table is the approved value)."
+      },
+      "salt": {
+        "default": 2.8,
+        "min": 2.0,
+        "max": 3.2,
+        "step": 0.1,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "oil": {
+        "default": 0,
+        "min": 0,
+        "max": 3,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "sugar": {
+        "default": 1,
+        "min": 0,
+        "max": 3,
+        "step": 0.5,
+        "note": "SDD oven rule: +1% sugar in home oven"
+      },
+      "pizzas": {
+        "default": 4,
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "note": "estimate"
+      },
+      "ballWeight": {
+        "default": 250,
+        "min": 200,
+        "max": 300,
+        "step": 5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "prefShare": {
+        "default": 30,
+        "min": 20,
+        "max": 50,
+        "step": 5,
+        "note": "% of total flour; SDD poolish table"
+      },
+      "prefHydration": {
+        "default": 100,
+        "min": 100,
+        "max": 100,
+        "step": 1,
+        "note": "fixed at 100% (SDD)"
+      },
+      "prefTime": {
+        "default": 12,
+        "min": 2,
+        "max": 24,
+        "step": 1,
+        "note": "hours; SDD 12 h at 18 C; range estimate (SDD mentions 2 h)"
+      },
+      "prefTemp": {
+        "default": 18,
+        "min": 4,
+        "max": 25,
+        "step": 0.5,
+        "note": "C; SDD; range estimate"
+      },
+      "time": {
+        "default": 8,
+        "min": 4,
+        "max": 48,
+        "step": 1,
+        "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"
+      },
+      "temp": {
+        "default": 20,
+        "min": 3,
+        "max": 30,
+        "step": 0.5,
+        "note": "final dough C; SDD biga/poolish table"
+      }
     },
-    "neapolitan.poolish.gas": {
-      "hydration": {"default": 60, "min": 55, "max": 70, "step": 0.5, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "salt": {"default": 2.8, "min": 2.0, "max": 3.2, "step": 0.1, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "oil": {"default": 0, "min": 0, "max": 0, "step": 0.5, "note": "SDD oven rule: no oil or sugar in Neapolitan for gas/wood (fixed at 0)"},
-      "sugar": {"default": 0, "min": 0, "max": 0, "step": 0.5, "note": "SDD oven rule: no oil or sugar in Neapolitan for gas/wood (fixed at 0)"},
-      "pizzas": {"default": 4, "min": 1, "max": 20, "step": 1, "note": "estimate"},
-      "ballWeight": {"default": 250, "min": 200, "max": 300, "step": 5, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "prefShare": {"default": 30, "min": 20, "max": 50, "step": 5, "note": "% of total flour; SDD poolish table"},
-      "prefHydration": {"default": 100, "min": 100, "max": 100, "step": 1, "note": "fixed at 100% (SDD)"},
-      "prefTime": {"default": 12, "min": 2, "max": 24, "step": 1, "note": "hours; SDD 12 h at 18 C; range estimate (SDD mentions 2 h)"},
-      "prefTemp": {"default": 18, "min": 4, "max": 25, "step": 0.5, "note": "C; SDD; range estimate"},
-      "time": {"default": 8, "min": 4, "max": 48, "step": 1, "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"},
-      "temp": {"default": 20, "min": 3, "max": 30, "step": 0.5, "note": "final dough C; SDD biga/poolish table"}
+    "neapolitan.poolish.wood": {
+      "hydration": {
+        "default": 60,
+        "min": 55,
+        "max": 100,
+        "step": 0.5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "salt": {
+        "default": 2.8,
+        "min": 2.0,
+        "max": 3.2,
+        "step": 0.1,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "oil": {
+        "default": 0,
+        "min": 0,
+        "max": 0,
+        "step": 0.5,
+        "note": "SDD oven rule: no oil or sugar in Neapolitan for wood-fired (fixed at 0)"
+      },
+      "sugar": {
+        "default": 0,
+        "min": 0,
+        "max": 0,
+        "step": 0.5,
+        "note": "SDD oven rule: no oil or sugar in Neapolitan for wood-fired (fixed at 0)"
+      },
+      "pizzas": {
+        "default": 4,
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "note": "estimate"
+      },
+      "ballWeight": {
+        "default": 250,
+        "min": 200,
+        "max": 300,
+        "step": 5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "prefShare": {
+        "default": 30,
+        "min": 20,
+        "max": 50,
+        "step": 5,
+        "note": "% of total flour; SDD poolish table"
+      },
+      "prefHydration": {
+        "default": 100,
+        "min": 100,
+        "max": 100,
+        "step": 1,
+        "note": "fixed at 100% (SDD)"
+      },
+      "prefTime": {
+        "default": 12,
+        "min": 2,
+        "max": 24,
+        "step": 1,
+        "note": "hours; SDD 12 h at 18 C; range estimate (SDD mentions 2 h)"
+      },
+      "prefTemp": {
+        "default": 18,
+        "min": 4,
+        "max": 25,
+        "step": 0.5,
+        "note": "C; SDD; range estimate"
+      },
+      "time": {
+        "default": 8,
+        "min": 4,
+        "max": 48,
+        "step": 1,
+        "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"
+      },
+      "temp": {
+        "default": 20,
+        "min": 3,
+        "max": 30,
+        "step": 0.5,
+        "note": "final dough C; SDD biga/poolish table"
+      }
     },
     "newyork.direct.home": {
-      "hydration": {"default": 63, "min": 58, "max": 67, "step": 0.5, "note": "SDD defaults table; SDD slider ranges (est.); home oven max 3 pts lower (estimate)"},
-      "salt": {"default": 2.0, "min": 1.5, "max": 2.5, "step": 0.1, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "oil": {"default": 3, "min": 0, "max": 6, "step": 0.5, "note": "SDD defaults table"},
-      "sugar": {"default": 2, "min": 0, "max": 3, "step": 0.5, "note": "SDD defaults table"},
-      "pizzas": {"default": 4, "min": 1, "max": 20, "step": 1, "note": "estimate"},
-      "ballWeight": {"default": 300, "min": 230, "max": 450, "step": 5, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "time": {"default": 24, "min": 12, "max": 72, "step": 1, "note": "hours; SDD defaults table; SDD slider ranges (est.)"},
-      "temp": {"default": 4, "min": 3, "max": 30, "step": 0.5, "note": "C; SDD defaults table; SDD slider ranges (est.)"}
+      "hydration": {
+        "default": 63,
+        "min": 58,
+        "max": 100,
+        "step": 0.5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "salt": {
+        "default": 2.0,
+        "min": 1.5,
+        "max": 2.5,
+        "step": 0.1,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "oil": {
+        "default": 3,
+        "min": 0,
+        "max": 6,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "sugar": {
+        "default": 2,
+        "min": 0,
+        "max": 3,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "pizzas": {
+        "default": 4,
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "note": "estimate"
+      },
+      "ballWeight": {
+        "default": 300,
+        "min": 230,
+        "max": 450,
+        "step": 5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "time": {
+        "default": 24,
+        "min": 12,
+        "max": 72,
+        "step": 1,
+        "note": "hours; SDD defaults table; SDD slider ranges (est.)"
+      },
+      "temp": {
+        "default": 4,
+        "min": 3,
+        "max": 30,
+        "step": 0.5,
+        "note": "C; SDD defaults table; SDD slider ranges (est.)"
+      }
     },
-    "newyork.direct.gas": {
-      "hydration": {"default": 63, "min": 58, "max": 70, "step": 0.5, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "salt": {"default": 2.0, "min": 1.5, "max": 2.5, "step": 0.1, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "oil": {"default": 3, "min": 0, "max": 6, "step": 0.5, "note": "SDD defaults table"},
-      "sugar": {"default": 2, "min": 0, "max": 2, "step": 0.5, "note": "SDD defaults table; gas/wood max 1 pt lower (estimate)"},
-      "pizzas": {"default": 4, "min": 1, "max": 20, "step": 1, "note": "estimate"},
-      "ballWeight": {"default": 300, "min": 230, "max": 450, "step": 5, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "time": {"default": 24, "min": 12, "max": 72, "step": 1, "note": "hours; SDD defaults table; SDD slider ranges (est.)"},
-      "temp": {"default": 4, "min": 3, "max": 30, "step": 0.5, "note": "C; SDD defaults table; SDD slider ranges (est.)"}
+    "newyork.direct.wood": {
+      "hydration": {
+        "default": 63,
+        "min": 58,
+        "max": 100,
+        "step": 0.5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "salt": {
+        "default": 2.0,
+        "min": 1.5,
+        "max": 2.5,
+        "step": 0.1,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "oil": {
+        "default": 3,
+        "min": 0,
+        "max": 6,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "sugar": {
+        "default": 2,
+        "min": 0,
+        "max": 2,
+        "step": 0.5,
+        "note": "SDD defaults table; wood-fired max 1 pt lower (estimate)"
+      },
+      "pizzas": {
+        "default": 4,
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "note": "estimate"
+      },
+      "ballWeight": {
+        "default": 300,
+        "min": 230,
+        "max": 450,
+        "step": 5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "time": {
+        "default": 24,
+        "min": 12,
+        "max": 72,
+        "step": 1,
+        "note": "hours; SDD defaults table; SDD slider ranges (est.)"
+      },
+      "temp": {
+        "default": 4,
+        "min": 3,
+        "max": 30,
+        "step": 0.5,
+        "note": "C; SDD defaults table; SDD slider ranges (est.)"
+      }
     },
     "newyork.biga.home": {
-      "hydration": {"default": 63, "min": 61, "max": 67, "step": 0.5, "note": "SDD defaults table; SDD slider ranges (est.); home oven max 3 pts lower (estimate); biga min 3 pts higher (estimate)"},
-      "salt": {"default": 2.0, "min": 1.5, "max": 2.5, "step": 0.1, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "oil": {"default": 3, "min": 0, "max": 6, "step": 0.5, "note": "SDD defaults table"},
-      "sugar": {"default": 2, "min": 0, "max": 3, "step": 0.5, "note": "SDD defaults table"},
-      "pizzas": {"default": 4, "min": 1, "max": 20, "step": 1, "note": "estimate"},
-      "ballWeight": {"default": 300, "min": 230, "max": 450, "step": 5, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "prefShare": {"default": 50, "min": 30, "max": 100, "step": 5, "note": "% of total flour; SDD biga table"},
-      "prefHydration": {"default": 50, "min": 44, "max": 55, "step": 1, "note": "SDD biga table"},
-      "prefTime": {"default": 16, "min": 12, "max": 48, "step": 1, "note": "hours; SDD 16 h at 17 C; range estimate"},
-      "prefTemp": {"default": 17, "min": 4, "max": 22, "step": 0.5, "note": "C; SDD; range estimate"},
-      "time": {"default": 24, "min": 12, "max": 48, "step": 1, "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"},
-      "temp": {"default": 4, "min": 3, "max": 30, "step": 0.5, "note": "final dough C; SDD biga/poolish table"}
+      "hydration": {
+        "default": 63,
+        "min": 61,
+        "max": 100,
+        "step": 0.5,
+        "note": "SDD defaults table; SDD slider ranges (est.); biga min 3 pts higher (estimate)"
+      },
+      "salt": {
+        "default": 2.0,
+        "min": 1.5,
+        "max": 2.5,
+        "step": 0.1,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "oil": {
+        "default": 3,
+        "min": 0,
+        "max": 6,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "sugar": {
+        "default": 2,
+        "min": 0,
+        "max": 3,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "pizzas": {
+        "default": 4,
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "note": "estimate"
+      },
+      "ballWeight": {
+        "default": 300,
+        "min": 230,
+        "max": 450,
+        "step": 5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "prefShare": {
+        "default": 50,
+        "min": 30,
+        "max": 100,
+        "step": 5,
+        "note": "% of total flour; SDD biga table"
+      },
+      "prefHydration": {
+        "default": 50,
+        "min": 44,
+        "max": 55,
+        "step": 1,
+        "note": "SDD biga table"
+      },
+      "prefTime": {
+        "default": 16,
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "note": "hours; SDD 16 h at 17 C; range estimate"
+      },
+      "prefTemp": {
+        "default": 17,
+        "min": 4,
+        "max": 22,
+        "step": 0.5,
+        "note": "C; SDD; range estimate"
+      },
+      "time": {
+        "default": 24,
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"
+      },
+      "temp": {
+        "default": 4,
+        "min": 3,
+        "max": 30,
+        "step": 0.5,
+        "note": "final dough C; SDD biga/poolish table"
+      }
     },
-    "newyork.biga.gas": {
-      "hydration": {"default": 63, "min": 61, "max": 70, "step": 0.5, "note": "SDD defaults table; SDD slider ranges (est.); biga min 3 pts higher (estimate)"},
-      "salt": {"default": 2.0, "min": 1.5, "max": 2.5, "step": 0.1, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "oil": {"default": 3, "min": 0, "max": 6, "step": 0.5, "note": "SDD defaults table"},
-      "sugar": {"default": 2, "min": 0, "max": 2, "step": 0.5, "note": "SDD defaults table; gas/wood max 1 pt lower (estimate)"},
-      "pizzas": {"default": 4, "min": 1, "max": 20, "step": 1, "note": "estimate"},
-      "ballWeight": {"default": 300, "min": 230, "max": 450, "step": 5, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "prefShare": {"default": 50, "min": 30, "max": 100, "step": 5, "note": "% of total flour; SDD biga table"},
-      "prefHydration": {"default": 50, "min": 44, "max": 55, "step": 1, "note": "SDD biga table"},
-      "prefTime": {"default": 16, "min": 12, "max": 48, "step": 1, "note": "hours; SDD 16 h at 17 C; range estimate"},
-      "prefTemp": {"default": 17, "min": 4, "max": 22, "step": 0.5, "note": "C; SDD; range estimate"},
-      "time": {"default": 24, "min": 12, "max": 48, "step": 1, "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"},
-      "temp": {"default": 4, "min": 3, "max": 30, "step": 0.5, "note": "final dough C; SDD biga/poolish table"}
+    "newyork.biga.wood": {
+      "hydration": {
+        "default": 63,
+        "min": 61,
+        "max": 100,
+        "step": 0.5,
+        "note": "SDD defaults table; SDD slider ranges (est.); biga min 3 pts higher (estimate)"
+      },
+      "salt": {
+        "default": 2.0,
+        "min": 1.5,
+        "max": 2.5,
+        "step": 0.1,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "oil": {
+        "default": 3,
+        "min": 0,
+        "max": 6,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "sugar": {
+        "default": 2,
+        "min": 0,
+        "max": 2,
+        "step": 0.5,
+        "note": "SDD defaults table; wood-fired max 1 pt lower (estimate)"
+      },
+      "pizzas": {
+        "default": 4,
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "note": "estimate"
+      },
+      "ballWeight": {
+        "default": 300,
+        "min": 230,
+        "max": 450,
+        "step": 5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "prefShare": {
+        "default": 50,
+        "min": 30,
+        "max": 100,
+        "step": 5,
+        "note": "% of total flour; SDD biga table"
+      },
+      "prefHydration": {
+        "default": 50,
+        "min": 44,
+        "max": 55,
+        "step": 1,
+        "note": "SDD biga table"
+      },
+      "prefTime": {
+        "default": 16,
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "note": "hours; SDD 16 h at 17 C; range estimate"
+      },
+      "prefTemp": {
+        "default": 17,
+        "min": 4,
+        "max": 22,
+        "step": 0.5,
+        "note": "C; SDD; range estimate"
+      },
+      "time": {
+        "default": 24,
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"
+      },
+      "temp": {
+        "default": 4,
+        "min": 3,
+        "max": 30,
+        "step": 0.5,
+        "note": "final dough C; SDD biga/poolish table"
+      }
     },
     "newyork.poolish.home": {
-      "hydration": {"default": 63, "min": 58, "max": 67, "step": 0.5, "note": "SDD defaults table; SDD slider ranges (est.); home oven max 3 pts lower (estimate)"},
-      "salt": {"default": 2.0, "min": 1.5, "max": 2.5, "step": 0.1, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "oil": {"default": 3, "min": 0, "max": 6, "step": 0.5, "note": "SDD defaults table"},
-      "sugar": {"default": 2, "min": 0, "max": 3, "step": 0.5, "note": "SDD defaults table"},
-      "pizzas": {"default": 4, "min": 1, "max": 20, "step": 1, "note": "estimate"},
-      "ballWeight": {"default": 300, "min": 230, "max": 450, "step": 5, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "prefShare": {"default": 30, "min": 20, "max": 50, "step": 5, "note": "% of total flour; SDD poolish table"},
-      "prefHydration": {"default": 100, "min": 100, "max": 100, "step": 1, "note": "fixed at 100% (SDD)"},
-      "prefTime": {"default": 12, "min": 2, "max": 24, "step": 1, "note": "hours; SDD 12 h at 18 C; range estimate (SDD mentions 2 h)"},
-      "prefTemp": {"default": 18, "min": 4, "max": 25, "step": 0.5, "note": "C; SDD; range estimate"},
-      "time": {"default": 24, "min": 12, "max": 48, "step": 1, "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"},
-      "temp": {"default": 4, "min": 3, "max": 30, "step": 0.5, "note": "final dough C; SDD biga/poolish table"}
+      "hydration": {
+        "default": 63,
+        "min": 58,
+        "max": 100,
+        "step": 0.5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "salt": {
+        "default": 2.0,
+        "min": 1.5,
+        "max": 2.5,
+        "step": 0.1,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "oil": {
+        "default": 3,
+        "min": 0,
+        "max": 6,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "sugar": {
+        "default": 2,
+        "min": 0,
+        "max": 3,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "pizzas": {
+        "default": 4,
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "note": "estimate"
+      },
+      "ballWeight": {
+        "default": 300,
+        "min": 230,
+        "max": 450,
+        "step": 5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "prefShare": {
+        "default": 30,
+        "min": 20,
+        "max": 50,
+        "step": 5,
+        "note": "% of total flour; SDD poolish table"
+      },
+      "prefHydration": {
+        "default": 100,
+        "min": 100,
+        "max": 100,
+        "step": 1,
+        "note": "fixed at 100% (SDD)"
+      },
+      "prefTime": {
+        "default": 12,
+        "min": 2,
+        "max": 24,
+        "step": 1,
+        "note": "hours; SDD 12 h at 18 C; range estimate (SDD mentions 2 h)"
+      },
+      "prefTemp": {
+        "default": 18,
+        "min": 4,
+        "max": 25,
+        "step": 0.5,
+        "note": "C; SDD; range estimate"
+      },
+      "time": {
+        "default": 24,
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"
+      },
+      "temp": {
+        "default": 4,
+        "min": 3,
+        "max": 30,
+        "step": 0.5,
+        "note": "final dough C; SDD biga/poolish table"
+      }
     },
-    "newyork.poolish.gas": {
-      "hydration": {"default": 63, "min": 58, "max": 70, "step": 0.5, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "salt": {"default": 2.0, "min": 1.5, "max": 2.5, "step": 0.1, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "oil": {"default": 3, "min": 0, "max": 6, "step": 0.5, "note": "SDD defaults table"},
-      "sugar": {"default": 2, "min": 0, "max": 2, "step": 0.5, "note": "SDD defaults table; gas/wood max 1 pt lower (estimate)"},
-      "pizzas": {"default": 4, "min": 1, "max": 20, "step": 1, "note": "estimate"},
-      "ballWeight": {"default": 300, "min": 230, "max": 450, "step": 5, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "prefShare": {"default": 30, "min": 20, "max": 50, "step": 5, "note": "% of total flour; SDD poolish table"},
-      "prefHydration": {"default": 100, "min": 100, "max": 100, "step": 1, "note": "fixed at 100% (SDD)"},
-      "prefTime": {"default": 12, "min": 2, "max": 24, "step": 1, "note": "hours; SDD 12 h at 18 C; range estimate (SDD mentions 2 h)"},
-      "prefTemp": {"default": 18, "min": 4, "max": 25, "step": 0.5, "note": "C; SDD; range estimate"},
-      "time": {"default": 24, "min": 12, "max": 48, "step": 1, "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"},
-      "temp": {"default": 4, "min": 3, "max": 30, "step": 0.5, "note": "final dough C; SDD biga/poolish table"}
+    "newyork.poolish.wood": {
+      "hydration": {
+        "default": 63,
+        "min": 58,
+        "max": 100,
+        "step": 0.5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "salt": {
+        "default": 2.0,
+        "min": 1.5,
+        "max": 2.5,
+        "step": 0.1,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "oil": {
+        "default": 3,
+        "min": 0,
+        "max": 6,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "sugar": {
+        "default": 2,
+        "min": 0,
+        "max": 2,
+        "step": 0.5,
+        "note": "SDD defaults table; wood-fired max 1 pt lower (estimate)"
+      },
+      "pizzas": {
+        "default": 4,
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "note": "estimate"
+      },
+      "ballWeight": {
+        "default": 300,
+        "min": 230,
+        "max": 450,
+        "step": 5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "prefShare": {
+        "default": 30,
+        "min": 20,
+        "max": 50,
+        "step": 5,
+        "note": "% of total flour; SDD poolish table"
+      },
+      "prefHydration": {
+        "default": 100,
+        "min": 100,
+        "max": 100,
+        "step": 1,
+        "note": "fixed at 100% (SDD)"
+      },
+      "prefTime": {
+        "default": 12,
+        "min": 2,
+        "max": 24,
+        "step": 1,
+        "note": "hours; SDD 12 h at 18 C; range estimate (SDD mentions 2 h)"
+      },
+      "prefTemp": {
+        "default": 18,
+        "min": 4,
+        "max": 25,
+        "step": 0.5,
+        "note": "C; SDD; range estimate"
+      },
+      "time": {
+        "default": 24,
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"
+      },
+      "temp": {
+        "default": 4,
+        "min": 3,
+        "max": 30,
+        "step": 0.5,
+        "note": "final dough C; SDD biga/poolish table"
+      }
     },
     "roman.direct.home": {
-      "hydration": {"default": 58, "min": 52, "max": 62, "step": 0.5, "note": "SDD defaults table; SDD slider ranges (est.); home oven max 3 pts lower (estimate)"},
-      "salt": {"default": 2.2, "min": 1.5, "max": 2.8, "step": 0.1, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "oil": {"default": 3, "min": 0, "max": 6, "step": 0.5, "note": "SDD defaults table"},
-      "sugar": {"default": 0, "min": 0, "max": 2, "step": 0.5, "note": "SDD defaults table"},
-      "pizzas": {"default": 4, "min": 1, "max": 20, "step": 1, "note": "estimate"},
-      "ballWeight": {"default": 200, "min": 150, "max": 280, "step": 5, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "time": {"default": 48, "min": 12, "max": 72, "step": 1, "note": "hours; SDD defaults table; SDD slider ranges (est.)"},
-      "temp": {"default": 4, "min": 3, "max": 30, "step": 0.5, "note": "C; SDD defaults table; SDD slider ranges (est.)"}
+      "hydration": {
+        "default": 58,
+        "min": 52,
+        "max": 100,
+        "step": 0.5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "salt": {
+        "default": 2.2,
+        "min": 1.5,
+        "max": 2.8,
+        "step": 0.1,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "oil": {
+        "default": 3,
+        "min": 0,
+        "max": 6,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "sugar": {
+        "default": 0,
+        "min": 0,
+        "max": 2,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "pizzas": {
+        "default": 4,
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "note": "estimate"
+      },
+      "ballWeight": {
+        "default": 200,
+        "min": 150,
+        "max": 280,
+        "step": 5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "time": {
+        "default": 48,
+        "min": 12,
+        "max": 72,
+        "step": 1,
+        "note": "hours; SDD defaults table; SDD slider ranges (est.)"
+      },
+      "temp": {
+        "default": 4,
+        "min": 3,
+        "max": 30,
+        "step": 0.5,
+        "note": "C; SDD defaults table; SDD slider ranges (est.)"
+      }
     },
-    "roman.direct.gas": {
-      "hydration": {"default": 58, "min": 52, "max": 65, "step": 0.5, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "salt": {"default": 2.2, "min": 1.5, "max": 2.8, "step": 0.1, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "oil": {"default": 3, "min": 0, "max": 6, "step": 0.5, "note": "SDD defaults table"},
-      "sugar": {"default": 0, "min": 0, "max": 1, "step": 0.5, "note": "SDD defaults table; gas/wood max 1 pt lower (estimate)"},
-      "pizzas": {"default": 4, "min": 1, "max": 20, "step": 1, "note": "estimate"},
-      "ballWeight": {"default": 200, "min": 150, "max": 280, "step": 5, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "time": {"default": 48, "min": 12, "max": 72, "step": 1, "note": "hours; SDD defaults table; SDD slider ranges (est.)"},
-      "temp": {"default": 4, "min": 3, "max": 30, "step": 0.5, "note": "C; SDD defaults table; SDD slider ranges (est.)"}
+    "roman.direct.wood": {
+      "hydration": {
+        "default": 58,
+        "min": 52,
+        "max": 100,
+        "step": 0.5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "salt": {
+        "default": 2.2,
+        "min": 1.5,
+        "max": 2.8,
+        "step": 0.1,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "oil": {
+        "default": 3,
+        "min": 0,
+        "max": 6,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "sugar": {
+        "default": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.5,
+        "note": "SDD defaults table; wood-fired max 1 pt lower (estimate)"
+      },
+      "pizzas": {
+        "default": 4,
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "note": "estimate"
+      },
+      "ballWeight": {
+        "default": 200,
+        "min": 150,
+        "max": 280,
+        "step": 5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "time": {
+        "default": 48,
+        "min": 12,
+        "max": 72,
+        "step": 1,
+        "note": "hours; SDD defaults table; SDD slider ranges (est.)"
+      },
+      "temp": {
+        "default": 4,
+        "min": 3,
+        "max": 30,
+        "step": 0.5,
+        "note": "C; SDD defaults table; SDD slider ranges (est.)"
+      }
     },
     "roman.biga.home": {
-      "hydration": {"default": 58, "min": 55, "max": 62, "step": 0.5, "note": "SDD defaults table; SDD slider ranges (est.); home oven max 3 pts lower (estimate); biga min 3 pts higher (estimate)"},
-      "salt": {"default": 2.2, "min": 1.5, "max": 2.8, "step": 0.1, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "oil": {"default": 3, "min": 0, "max": 6, "step": 0.5, "note": "SDD defaults table"},
-      "sugar": {"default": 0, "min": 0, "max": 2, "step": 0.5, "note": "SDD defaults table"},
-      "pizzas": {"default": 4, "min": 1, "max": 20, "step": 1, "note": "estimate"},
-      "ballWeight": {"default": 200, "min": 150, "max": 280, "step": 5, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "prefShare": {"default": 50, "min": 30, "max": 100, "step": 5, "note": "% of total flour; SDD biga table"},
-      "prefHydration": {"default": 50, "min": 44, "max": 55, "step": 1, "note": "SDD biga table"},
-      "prefTime": {"default": 16, "min": 12, "max": 48, "step": 1, "note": "hours; SDD 16 h at 17 C; range estimate"},
-      "prefTemp": {"default": 17, "min": 4, "max": 22, "step": 0.5, "note": "C; SDD; range estimate"},
-      "time": {"default": 24, "min": 12, "max": 48, "step": 1, "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"},
-      "temp": {"default": 4, "min": 3, "max": 30, "step": 0.5, "note": "final dough C; SDD biga/poolish table"}
+      "hydration": {
+        "default": 58,
+        "min": 55,
+        "max": 100,
+        "step": 0.5,
+        "note": "SDD defaults table; SDD slider ranges (est.); biga min 3 pts higher (estimate)"
+      },
+      "salt": {
+        "default": 2.2,
+        "min": 1.5,
+        "max": 2.8,
+        "step": 0.1,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "oil": {
+        "default": 3,
+        "min": 0,
+        "max": 6,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "sugar": {
+        "default": 0,
+        "min": 0,
+        "max": 2,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "pizzas": {
+        "default": 4,
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "note": "estimate"
+      },
+      "ballWeight": {
+        "default": 200,
+        "min": 150,
+        "max": 280,
+        "step": 5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "prefShare": {
+        "default": 50,
+        "min": 30,
+        "max": 100,
+        "step": 5,
+        "note": "% of total flour; SDD biga table"
+      },
+      "prefHydration": {
+        "default": 50,
+        "min": 44,
+        "max": 55,
+        "step": 1,
+        "note": "SDD biga table"
+      },
+      "prefTime": {
+        "default": 16,
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "note": "hours; SDD 16 h at 17 C; range estimate"
+      },
+      "prefTemp": {
+        "default": 17,
+        "min": 4,
+        "max": 22,
+        "step": 0.5,
+        "note": "C; SDD; range estimate"
+      },
+      "time": {
+        "default": 24,
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"
+      },
+      "temp": {
+        "default": 4,
+        "min": 3,
+        "max": 30,
+        "step": 0.5,
+        "note": "final dough C; SDD biga/poolish table"
+      }
     },
-    "roman.biga.gas": {
-      "hydration": {"default": 58, "min": 55, "max": 65, "step": 0.5, "note": "SDD defaults table; SDD slider ranges (est.); biga min 3 pts higher (estimate)"},
-      "salt": {"default": 2.2, "min": 1.5, "max": 2.8, "step": 0.1, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "oil": {"default": 3, "min": 0, "max": 6, "step": 0.5, "note": "SDD defaults table"},
-      "sugar": {"default": 0, "min": 0, "max": 1, "step": 0.5, "note": "SDD defaults table; gas/wood max 1 pt lower (estimate)"},
-      "pizzas": {"default": 4, "min": 1, "max": 20, "step": 1, "note": "estimate"},
-      "ballWeight": {"default": 200, "min": 150, "max": 280, "step": 5, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "prefShare": {"default": 50, "min": 30, "max": 100, "step": 5, "note": "% of total flour; SDD biga table"},
-      "prefHydration": {"default": 50, "min": 44, "max": 55, "step": 1, "note": "SDD biga table"},
-      "prefTime": {"default": 16, "min": 12, "max": 48, "step": 1, "note": "hours; SDD 16 h at 17 C; range estimate"},
-      "prefTemp": {"default": 17, "min": 4, "max": 22, "step": 0.5, "note": "C; SDD; range estimate"},
-      "time": {"default": 24, "min": 12, "max": 48, "step": 1, "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"},
-      "temp": {"default": 4, "min": 3, "max": 30, "step": 0.5, "note": "final dough C; SDD biga/poolish table"}
+    "roman.biga.wood": {
+      "hydration": {
+        "default": 58,
+        "min": 55,
+        "max": 100,
+        "step": 0.5,
+        "note": "SDD defaults table; SDD slider ranges (est.); biga min 3 pts higher (estimate)"
+      },
+      "salt": {
+        "default": 2.2,
+        "min": 1.5,
+        "max": 2.8,
+        "step": 0.1,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "oil": {
+        "default": 3,
+        "min": 0,
+        "max": 6,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "sugar": {
+        "default": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.5,
+        "note": "SDD defaults table; wood-fired max 1 pt lower (estimate)"
+      },
+      "pizzas": {
+        "default": 4,
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "note": "estimate"
+      },
+      "ballWeight": {
+        "default": 200,
+        "min": 150,
+        "max": 280,
+        "step": 5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "prefShare": {
+        "default": 50,
+        "min": 30,
+        "max": 100,
+        "step": 5,
+        "note": "% of total flour; SDD biga table"
+      },
+      "prefHydration": {
+        "default": 50,
+        "min": 44,
+        "max": 55,
+        "step": 1,
+        "note": "SDD biga table"
+      },
+      "prefTime": {
+        "default": 16,
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "note": "hours; SDD 16 h at 17 C; range estimate"
+      },
+      "prefTemp": {
+        "default": 17,
+        "min": 4,
+        "max": 22,
+        "step": 0.5,
+        "note": "C; SDD; range estimate"
+      },
+      "time": {
+        "default": 24,
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"
+      },
+      "temp": {
+        "default": 4,
+        "min": 3,
+        "max": 30,
+        "step": 0.5,
+        "note": "final dough C; SDD biga/poolish table"
+      }
     },
     "roman.poolish.home": {
-      "hydration": {"default": 58, "min": 52, "max": 62, "step": 0.5, "note": "SDD defaults table; SDD slider ranges (est.); home oven max 3 pts lower (estimate)"},
-      "salt": {"default": 2.2, "min": 1.5, "max": 2.8, "step": 0.1, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "oil": {"default": 3, "min": 0, "max": 6, "step": 0.5, "note": "SDD defaults table"},
-      "sugar": {"default": 0, "min": 0, "max": 2, "step": 0.5, "note": "SDD defaults table"},
-      "pizzas": {"default": 4, "min": 1, "max": 20, "step": 1, "note": "estimate"},
-      "ballWeight": {"default": 200, "min": 150, "max": 280, "step": 5, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "prefShare": {"default": 30, "min": 20, "max": 50, "step": 5, "note": "% of total flour; SDD poolish table"},
-      "prefHydration": {"default": 100, "min": 100, "max": 100, "step": 1, "note": "fixed at 100% (SDD)"},
-      "prefTime": {"default": 12, "min": 2, "max": 24, "step": 1, "note": "hours; SDD 12 h at 18 C; range estimate (SDD mentions 2 h)"},
-      "prefTemp": {"default": 18, "min": 4, "max": 25, "step": 0.5, "note": "C; SDD; range estimate"},
-      "time": {"default": 24, "min": 12, "max": 48, "step": 1, "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"},
-      "temp": {"default": 4, "min": 3, "max": 30, "step": 0.5, "note": "final dough C; SDD biga/poolish table"}
+      "hydration": {
+        "default": 58,
+        "min": 52,
+        "max": 100,
+        "step": 0.5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "salt": {
+        "default": 2.2,
+        "min": 1.5,
+        "max": 2.8,
+        "step": 0.1,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "oil": {
+        "default": 3,
+        "min": 0,
+        "max": 6,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "sugar": {
+        "default": 0,
+        "min": 0,
+        "max": 2,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "pizzas": {
+        "default": 4,
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "note": "estimate"
+      },
+      "ballWeight": {
+        "default": 200,
+        "min": 150,
+        "max": 280,
+        "step": 5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "prefShare": {
+        "default": 30,
+        "min": 20,
+        "max": 50,
+        "step": 5,
+        "note": "% of total flour; SDD poolish table"
+      },
+      "prefHydration": {
+        "default": 100,
+        "min": 100,
+        "max": 100,
+        "step": 1,
+        "note": "fixed at 100% (SDD)"
+      },
+      "prefTime": {
+        "default": 12,
+        "min": 2,
+        "max": 24,
+        "step": 1,
+        "note": "hours; SDD 12 h at 18 C; range estimate (SDD mentions 2 h)"
+      },
+      "prefTemp": {
+        "default": 18,
+        "min": 4,
+        "max": 25,
+        "step": 0.5,
+        "note": "C; SDD; range estimate"
+      },
+      "time": {
+        "default": 24,
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"
+      },
+      "temp": {
+        "default": 4,
+        "min": 3,
+        "max": 30,
+        "step": 0.5,
+        "note": "final dough C; SDD biga/poolish table"
+      }
     },
-    "roman.poolish.gas": {
-      "hydration": {"default": 58, "min": 52, "max": 65, "step": 0.5, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "salt": {"default": 2.2, "min": 1.5, "max": 2.8, "step": 0.1, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "oil": {"default": 3, "min": 0, "max": 6, "step": 0.5, "note": "SDD defaults table"},
-      "sugar": {"default": 0, "min": 0, "max": 1, "step": 0.5, "note": "SDD defaults table; gas/wood max 1 pt lower (estimate)"},
-      "pizzas": {"default": 4, "min": 1, "max": 20, "step": 1, "note": "estimate"},
-      "ballWeight": {"default": 200, "min": 150, "max": 280, "step": 5, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "prefShare": {"default": 30, "min": 20, "max": 50, "step": 5, "note": "% of total flour; SDD poolish table"},
-      "prefHydration": {"default": 100, "min": 100, "max": 100, "step": 1, "note": "fixed at 100% (SDD)"},
-      "prefTime": {"default": 12, "min": 2, "max": 24, "step": 1, "note": "hours; SDD 12 h at 18 C; range estimate (SDD mentions 2 h)"},
-      "prefTemp": {"default": 18, "min": 4, "max": 25, "step": 0.5, "note": "C; SDD; range estimate"},
-      "time": {"default": 24, "min": 12, "max": 48, "step": 1, "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"},
-      "temp": {"default": 4, "min": 3, "max": 30, "step": 0.5, "note": "final dough C; SDD biga/poolish table"}
+    "roman.poolish.wood": {
+      "hydration": {
+        "default": 58,
+        "min": 52,
+        "max": 100,
+        "step": 0.5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "salt": {
+        "default": 2.2,
+        "min": 1.5,
+        "max": 2.8,
+        "step": 0.1,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "oil": {
+        "default": 3,
+        "min": 0,
+        "max": 6,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "sugar": {
+        "default": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.5,
+        "note": "SDD defaults table; wood-fired max 1 pt lower (estimate)"
+      },
+      "pizzas": {
+        "default": 4,
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "note": "estimate"
+      },
+      "ballWeight": {
+        "default": 200,
+        "min": 150,
+        "max": 280,
+        "step": 5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "prefShare": {
+        "default": 30,
+        "min": 20,
+        "max": 50,
+        "step": 5,
+        "note": "% of total flour; SDD poolish table"
+      },
+      "prefHydration": {
+        "default": 100,
+        "min": 100,
+        "max": 100,
+        "step": 1,
+        "note": "fixed at 100% (SDD)"
+      },
+      "prefTime": {
+        "default": 12,
+        "min": 2,
+        "max": 24,
+        "step": 1,
+        "note": "hours; SDD 12 h at 18 C; range estimate (SDD mentions 2 h)"
+      },
+      "prefTemp": {
+        "default": 18,
+        "min": 4,
+        "max": 25,
+        "step": 0.5,
+        "note": "C; SDD; range estimate"
+      },
+      "time": {
+        "default": 24,
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"
+      },
+      "temp": {
+        "default": 4,
+        "min": 3,
+        "max": 30,
+        "step": 0.5,
+        "note": "final dough C; SDD biga/poolish table"
+      }
     },
     "teglia.direct.home": {
-      "hydration": {"default": 80, "min": 70, "max": 90, "step": 0.5, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "salt": {"default": 2.5, "min": 2.0, "max": 3.0, "step": 0.1, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "oil": {"default": 2, "min": 0, "max": 4, "step": 0.5, "note": "SDD defaults table"},
-      "sugar": {"default": 0, "min": 0, "max": 2, "step": 0.5, "note": "SDD defaults table"},
-      "trayLength": {"default": 40, "min": 20, "max": 60, "step": 1, "note": "cm; 40 x 30 tray is the SDD example; range estimate"},
-      "trayWidth": {"default": 30, "min": 15, "max": 45, "step": 1, "note": "cm; estimate"},
-      "trays": {"default": 1, "min": 1, "max": 6, "step": 1, "note": "estimate"},
-      "time": {"default": 48, "min": 12, "max": 72, "step": 1, "note": "hours; SDD defaults table; SDD slider ranges (est.)"},
-      "temp": {"default": 4, "min": 3, "max": 30, "step": 0.5, "note": "C; SDD defaults table; SDD slider ranges (est.)"}
+      "hydration": {
+        "default": 80,
+        "min": 70,
+        "max": 100,
+        "step": 0.5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "salt": {
+        "default": 2.5,
+        "min": 2.0,
+        "max": 3.0,
+        "step": 0.1,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "oil": {
+        "default": 2,
+        "min": 0,
+        "max": 4,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "sugar": {
+        "default": 0,
+        "min": 0,
+        "max": 2,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "trayLength": {
+        "default": 40,
+        "min": 20,
+        "max": 60,
+        "step": 1,
+        "note": "cm; 40 x 30 tray is the SDD example; range estimate"
+      },
+      "trayWidth": {
+        "default": 30,
+        "min": 15,
+        "max": 45,
+        "step": 1,
+        "note": "cm; estimate"
+      },
+      "trays": {
+        "default": 1,
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "note": "estimate"
+      },
+      "time": {
+        "default": 48,
+        "min": 12,
+        "max": 72,
+        "step": 1,
+        "note": "hours; SDD defaults table; SDD slider ranges (est.)"
+      },
+      "temp": {
+        "default": 4,
+        "min": 3,
+        "max": 30,
+        "step": 0.5,
+        "note": "C; SDD defaults table; SDD slider ranges (est.)"
+      }
     },
-    "teglia.direct.gas": {
-      "hydration": {"default": 80, "min": 70, "max": 90, "step": 0.5, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "salt": {"default": 2.5, "min": 2.0, "max": 3.0, "step": 0.1, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "oil": {"default": 2, "min": 0, "max": 4, "step": 0.5, "note": "SDD defaults table"},
-      "sugar": {"default": 0, "min": 0, "max": 1, "step": 0.5, "note": "SDD defaults table; gas/wood max 1 pt lower (estimate)"},
-      "trayLength": {"default": 40, "min": 20, "max": 60, "step": 1, "note": "cm; 40 x 30 tray is the SDD example; range estimate"},
-      "trayWidth": {"default": 30, "min": 15, "max": 45, "step": 1, "note": "cm; estimate"},
-      "trays": {"default": 1, "min": 1, "max": 6, "step": 1, "note": "estimate"},
-      "time": {"default": 48, "min": 12, "max": 72, "step": 1, "note": "hours; SDD defaults table; SDD slider ranges (est.)"},
-      "temp": {"default": 4, "min": 3, "max": 30, "step": 0.5, "note": "C; SDD defaults table; SDD slider ranges (est.)"}
+    "teglia.direct.wood": {
+      "hydration": {
+        "default": 80,
+        "min": 70,
+        "max": 100,
+        "step": 0.5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "salt": {
+        "default": 2.5,
+        "min": 2.0,
+        "max": 3.0,
+        "step": 0.1,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "oil": {
+        "default": 2,
+        "min": 0,
+        "max": 4,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "sugar": {
+        "default": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.5,
+        "note": "SDD defaults table; wood-fired max 1 pt lower (estimate)"
+      },
+      "trayLength": {
+        "default": 40,
+        "min": 20,
+        "max": 60,
+        "step": 1,
+        "note": "cm; 40 x 30 tray is the SDD example; range estimate"
+      },
+      "trayWidth": {
+        "default": 30,
+        "min": 15,
+        "max": 45,
+        "step": 1,
+        "note": "cm; estimate"
+      },
+      "trays": {
+        "default": 1,
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "note": "estimate"
+      },
+      "time": {
+        "default": 48,
+        "min": 12,
+        "max": 72,
+        "step": 1,
+        "note": "hours; SDD defaults table; SDD slider ranges (est.)"
+      },
+      "temp": {
+        "default": 4,
+        "min": 3,
+        "max": 30,
+        "step": 0.5,
+        "note": "C; SDD defaults table; SDD slider ranges (est.)"
+      }
     },
     "teglia.biga.home": {
-      "hydration": {"default": 80, "min": 73, "max": 90, "step": 0.5, "note": "SDD defaults table; SDD slider ranges (est.); biga min 3 pts higher (estimate)"},
-      "salt": {"default": 2.5, "min": 2.0, "max": 3.0, "step": 0.1, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "oil": {"default": 2, "min": 0, "max": 4, "step": 0.5, "note": "SDD defaults table"},
-      "sugar": {"default": 0, "min": 0, "max": 2, "step": 0.5, "note": "SDD defaults table"},
-      "trayLength": {"default": 40, "min": 20, "max": 60, "step": 1, "note": "cm; 40 x 30 tray is the SDD example; range estimate"},
-      "trayWidth": {"default": 30, "min": 15, "max": 45, "step": 1, "note": "cm; estimate"},
-      "trays": {"default": 1, "min": 1, "max": 6, "step": 1, "note": "estimate"},
-      "prefShare": {"default": 50, "min": 30, "max": 100, "step": 5, "note": "% of total flour; SDD biga table"},
-      "prefHydration": {"default": 50, "min": 44, "max": 55, "step": 1, "note": "SDD biga table"},
-      "prefTime": {"default": 16, "min": 12, "max": 48, "step": 1, "note": "hours; SDD 16 h at 17 C; range estimate"},
-      "prefTemp": {"default": 17, "min": 4, "max": 22, "step": 0.5, "note": "C; SDD; range estimate"},
-      "time": {"default": 24, "min": 12, "max": 48, "step": 1, "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"},
-      "temp": {"default": 4, "min": 3, "max": 30, "step": 0.5, "note": "final dough C; SDD biga/poolish table"}
+      "hydration": {
+        "default": 80,
+        "min": 73,
+        "max": 100,
+        "step": 0.5,
+        "note": "SDD defaults table; SDD slider ranges (est.); biga min 3 pts higher (estimate)"
+      },
+      "salt": {
+        "default": 2.5,
+        "min": 2.0,
+        "max": 3.0,
+        "step": 0.1,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "oil": {
+        "default": 2,
+        "min": 0,
+        "max": 4,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "sugar": {
+        "default": 0,
+        "min": 0,
+        "max": 2,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "trayLength": {
+        "default": 40,
+        "min": 20,
+        "max": 60,
+        "step": 1,
+        "note": "cm; 40 x 30 tray is the SDD example; range estimate"
+      },
+      "trayWidth": {
+        "default": 30,
+        "min": 15,
+        "max": 45,
+        "step": 1,
+        "note": "cm; estimate"
+      },
+      "trays": {
+        "default": 1,
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "note": "estimate"
+      },
+      "prefShare": {
+        "default": 50,
+        "min": 30,
+        "max": 100,
+        "step": 5,
+        "note": "% of total flour; SDD biga table"
+      },
+      "prefHydration": {
+        "default": 50,
+        "min": 44,
+        "max": 55,
+        "step": 1,
+        "note": "SDD biga table"
+      },
+      "prefTime": {
+        "default": 16,
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "note": "hours; SDD 16 h at 17 C; range estimate"
+      },
+      "prefTemp": {
+        "default": 17,
+        "min": 4,
+        "max": 22,
+        "step": 0.5,
+        "note": "C; SDD; range estimate"
+      },
+      "time": {
+        "default": 24,
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"
+      },
+      "temp": {
+        "default": 4,
+        "min": 3,
+        "max": 30,
+        "step": 0.5,
+        "note": "final dough C; SDD biga/poolish table"
+      }
     },
-    "teglia.biga.gas": {
-      "hydration": {"default": 80, "min": 73, "max": 90, "step": 0.5, "note": "SDD defaults table; SDD slider ranges (est.); biga min 3 pts higher (estimate)"},
-      "salt": {"default": 2.5, "min": 2.0, "max": 3.0, "step": 0.1, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "oil": {"default": 2, "min": 0, "max": 4, "step": 0.5, "note": "SDD defaults table"},
-      "sugar": {"default": 0, "min": 0, "max": 1, "step": 0.5, "note": "SDD defaults table; gas/wood max 1 pt lower (estimate)"},
-      "trayLength": {"default": 40, "min": 20, "max": 60, "step": 1, "note": "cm; 40 x 30 tray is the SDD example; range estimate"},
-      "trayWidth": {"default": 30, "min": 15, "max": 45, "step": 1, "note": "cm; estimate"},
-      "trays": {"default": 1, "min": 1, "max": 6, "step": 1, "note": "estimate"},
-      "prefShare": {"default": 50, "min": 30, "max": 100, "step": 5, "note": "% of total flour; SDD biga table"},
-      "prefHydration": {"default": 50, "min": 44, "max": 55, "step": 1, "note": "SDD biga table"},
-      "prefTime": {"default": 16, "min": 12, "max": 48, "step": 1, "note": "hours; SDD 16 h at 17 C; range estimate"},
-      "prefTemp": {"default": 17, "min": 4, "max": 22, "step": 0.5, "note": "C; SDD; range estimate"},
-      "time": {"default": 24, "min": 12, "max": 48, "step": 1, "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"},
-      "temp": {"default": 4, "min": 3, "max": 30, "step": 0.5, "note": "final dough C; SDD biga/poolish table"}
+    "teglia.biga.wood": {
+      "hydration": {
+        "default": 80,
+        "min": 73,
+        "max": 100,
+        "step": 0.5,
+        "note": "SDD defaults table; SDD slider ranges (est.); biga min 3 pts higher (estimate)"
+      },
+      "salt": {
+        "default": 2.5,
+        "min": 2.0,
+        "max": 3.0,
+        "step": 0.1,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "oil": {
+        "default": 2,
+        "min": 0,
+        "max": 4,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "sugar": {
+        "default": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.5,
+        "note": "SDD defaults table; wood-fired max 1 pt lower (estimate)"
+      },
+      "trayLength": {
+        "default": 40,
+        "min": 20,
+        "max": 60,
+        "step": 1,
+        "note": "cm; 40 x 30 tray is the SDD example; range estimate"
+      },
+      "trayWidth": {
+        "default": 30,
+        "min": 15,
+        "max": 45,
+        "step": 1,
+        "note": "cm; estimate"
+      },
+      "trays": {
+        "default": 1,
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "note": "estimate"
+      },
+      "prefShare": {
+        "default": 50,
+        "min": 30,
+        "max": 100,
+        "step": 5,
+        "note": "% of total flour; SDD biga table"
+      },
+      "prefHydration": {
+        "default": 50,
+        "min": 44,
+        "max": 55,
+        "step": 1,
+        "note": "SDD biga table"
+      },
+      "prefTime": {
+        "default": 16,
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "note": "hours; SDD 16 h at 17 C; range estimate"
+      },
+      "prefTemp": {
+        "default": 17,
+        "min": 4,
+        "max": 22,
+        "step": 0.5,
+        "note": "C; SDD; range estimate"
+      },
+      "time": {
+        "default": 24,
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"
+      },
+      "temp": {
+        "default": 4,
+        "min": 3,
+        "max": 30,
+        "step": 0.5,
+        "note": "final dough C; SDD biga/poolish table"
+      }
     },
     "teglia.poolish.home": {
-      "hydration": {"default": 80, "min": 70, "max": 90, "step": 0.5, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "salt": {"default": 2.5, "min": 2.0, "max": 3.0, "step": 0.1, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "oil": {"default": 2, "min": 0, "max": 4, "step": 0.5, "note": "SDD defaults table"},
-      "sugar": {"default": 0, "min": 0, "max": 2, "step": 0.5, "note": "SDD defaults table"},
-      "trayLength": {"default": 40, "min": 20, "max": 60, "step": 1, "note": "cm; 40 x 30 tray is the SDD example; range estimate"},
-      "trayWidth": {"default": 30, "min": 15, "max": 45, "step": 1, "note": "cm; estimate"},
-      "trays": {"default": 1, "min": 1, "max": 6, "step": 1, "note": "estimate"},
-      "prefShare": {"default": 30, "min": 20, "max": 50, "step": 5, "note": "% of total flour; SDD poolish table"},
-      "prefHydration": {"default": 100, "min": 100, "max": 100, "step": 1, "note": "fixed at 100% (SDD)"},
-      "prefTime": {"default": 12, "min": 2, "max": 24, "step": 1, "note": "hours; SDD 12 h at 18 C; range estimate (SDD mentions 2 h)"},
-      "prefTemp": {"default": 18, "min": 4, "max": 25, "step": 0.5, "note": "C; SDD; range estimate"},
-      "time": {"default": 24, "min": 12, "max": 48, "step": 1, "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"},
-      "temp": {"default": 4, "min": 3, "max": 30, "step": 0.5, "note": "final dough C; SDD biga/poolish table"}
+      "hydration": {
+        "default": 80,
+        "min": 70,
+        "max": 100,
+        "step": 0.5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "salt": {
+        "default": 2.5,
+        "min": 2.0,
+        "max": 3.0,
+        "step": 0.1,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "oil": {
+        "default": 2,
+        "min": 0,
+        "max": 4,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "sugar": {
+        "default": 0,
+        "min": 0,
+        "max": 2,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "trayLength": {
+        "default": 40,
+        "min": 20,
+        "max": 60,
+        "step": 1,
+        "note": "cm; 40 x 30 tray is the SDD example; range estimate"
+      },
+      "trayWidth": {
+        "default": 30,
+        "min": 15,
+        "max": 45,
+        "step": 1,
+        "note": "cm; estimate"
+      },
+      "trays": {
+        "default": 1,
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "note": "estimate"
+      },
+      "prefShare": {
+        "default": 30,
+        "min": 20,
+        "max": 50,
+        "step": 5,
+        "note": "% of total flour; SDD poolish table"
+      },
+      "prefHydration": {
+        "default": 100,
+        "min": 100,
+        "max": 100,
+        "step": 1,
+        "note": "fixed at 100% (SDD)"
+      },
+      "prefTime": {
+        "default": 12,
+        "min": 2,
+        "max": 24,
+        "step": 1,
+        "note": "hours; SDD 12 h at 18 C; range estimate (SDD mentions 2 h)"
+      },
+      "prefTemp": {
+        "default": 18,
+        "min": 4,
+        "max": 25,
+        "step": 0.5,
+        "note": "C; SDD; range estimate"
+      },
+      "time": {
+        "default": 24,
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"
+      },
+      "temp": {
+        "default": 4,
+        "min": 3,
+        "max": 30,
+        "step": 0.5,
+        "note": "final dough C; SDD biga/poolish table"
+      }
     },
-    "teglia.poolish.gas": {
-      "hydration": {"default": 80, "min": 70, "max": 90, "step": 0.5, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "salt": {"default": 2.5, "min": 2.0, "max": 3.0, "step": 0.1, "note": "SDD defaults table; SDD slider ranges (est.)"},
-      "oil": {"default": 2, "min": 0, "max": 4, "step": 0.5, "note": "SDD defaults table"},
-      "sugar": {"default": 0, "min": 0, "max": 1, "step": 0.5, "note": "SDD defaults table; gas/wood max 1 pt lower (estimate)"},
-      "trayLength": {"default": 40, "min": 20, "max": 60, "step": 1, "note": "cm; 40 x 30 tray is the SDD example; range estimate"},
-      "trayWidth": {"default": 30, "min": 15, "max": 45, "step": 1, "note": "cm; estimate"},
-      "trays": {"default": 1, "min": 1, "max": 6, "step": 1, "note": "estimate"},
-      "prefShare": {"default": 30, "min": 20, "max": 50, "step": 5, "note": "% of total flour; SDD poolish table"},
-      "prefHydration": {"default": 100, "min": 100, "max": 100, "step": 1, "note": "fixed at 100% (SDD)"},
-      "prefTime": {"default": 12, "min": 2, "max": 24, "step": 1, "note": "hours; SDD 12 h at 18 C; range estimate (SDD mentions 2 h)"},
-      "prefTemp": {"default": 18, "min": 4, "max": 25, "step": 0.5, "note": "C; SDD; range estimate"},
-      "time": {"default": 24, "min": 12, "max": 48, "step": 1, "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"},
-      "temp": {"default": 4, "min": 3, "max": 30, "step": 0.5, "note": "final dough C; SDD biga/poolish table"}
+    "teglia.poolish.wood": {
+      "hydration": {
+        "default": 80,
+        "min": 70,
+        "max": 100,
+        "step": 0.5,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "salt": {
+        "default": 2.5,
+        "min": 2.0,
+        "max": 3.0,
+        "step": 0.1,
+        "note": "SDD defaults table; SDD slider ranges (est.)"
+      },
+      "oil": {
+        "default": 2,
+        "min": 0,
+        "max": 4,
+        "step": 0.5,
+        "note": "SDD defaults table"
+      },
+      "sugar": {
+        "default": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.5,
+        "note": "SDD defaults table; wood-fired max 1 pt lower (estimate)"
+      },
+      "trayLength": {
+        "default": 40,
+        "min": 20,
+        "max": 60,
+        "step": 1,
+        "note": "cm; 40 x 30 tray is the SDD example; range estimate"
+      },
+      "trayWidth": {
+        "default": 30,
+        "min": 15,
+        "max": 45,
+        "step": 1,
+        "note": "cm; estimate"
+      },
+      "trays": {
+        "default": 1,
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "note": "estimate"
+      },
+      "prefShare": {
+        "default": 30,
+        "min": 20,
+        "max": 50,
+        "step": 5,
+        "note": "% of total flour; SDD poolish table"
+      },
+      "prefHydration": {
+        "default": 100,
+        "min": 100,
+        "max": 100,
+        "step": 1,
+        "note": "fixed at 100% (SDD)"
+      },
+      "prefTime": {
+        "default": 12,
+        "min": 2,
+        "max": 24,
+        "step": 1,
+        "note": "hours; SDD 12 h at 18 C; range estimate (SDD mentions 2 h)"
+      },
+      "prefTemp": {
+        "default": 18,
+        "min": 4,
+        "max": 25,
+        "step": 0.5,
+        "note": "C; SDD; range estimate"
+      },
+      "time": {
+        "default": 24,
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "note": "final dough hours; SDD biga/poolish table; preferment methods max 48 h (estimate)"
+      },
+      "temp": {
+        "default": 4,
+        "min": 3,
+        "max": 30,
+        "step": 0.5,
+        "note": "final dough C; SDD biga/poolish table"
+      }
     }
   }
 }

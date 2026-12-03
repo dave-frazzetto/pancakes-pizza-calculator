@@ -1,6 +1,6 @@
 # Pancake's Pizza Calculator
 
-A single static page that works out flour, water, salt, yeast, oil and sugar for home pizza dough from baker's percentages. It covers four styles (Neapolitan, New York, Roman, al taglio/teglia), three fermentation methods (direct, biga, poolish) and two oven types (home oven, gas/wood oven). It has no backend, no build step and no dependencies. It is named after Pancake, a ragdoll cat.
+A single static page that works out flour, water, salt, yeast, oil and sugar for home pizza dough from baker's percentages. It covers four styles (Neapolitan, New York, Roman, al taglio/teglia), three fermentation methods (direct, biga, poolish) and two oven types (home oven, wood oven). It has no backend, no build step and no dependencies. It is named after Pancake, a ragdoll cat.
 
 ## Run locally
 
@@ -36,7 +36,7 @@ Every tunable number lives in `data/`, never in the JavaScript. Edit the value a
   - `finalDoughReduction` is the fraction the final-dough yeast is cut by when using a biga or poolish.
   - `prefermentCaps` holds, for the biga and the poolish, a `tableFactor` (the table value is multiplied by it, because a stiff biga ferments slower than the table's dough) and the fresh-yeast limits that guard the result.
   - `types` holds the yeast-type factors (fresh = 3 x instant, active dry = 1.3 x instant).
-- **Oven rules:** `data/rules.json` → `ovenRules` records the home vs gas/wood differences. The presets hold these values explicitly for each oven. If you change a rule, change the presets to match: the tests check that the two agree.
+- **Oven rules:** `data/rules.json` → `ovenRules` records the home vs wood differences. The presets hold these values explicitly for each oven. If you change a rule, change the presets to match: the tests check that the two agree.
 
 On load, the page checks that every required field exists and that every default sits inside its slider range. If something is wrong, it shows an error naming the file and the key.
 

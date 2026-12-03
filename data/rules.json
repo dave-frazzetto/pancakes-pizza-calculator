@@ -6,25 +6,25 @@
   },
   "ovens": {
     "home": {"label": "Home oven", "range": "150-300 C", "note": "Maker Club low heat"},
-    "gas": {"label": "Gas / wood oven", "range": "300-500 C", "note": "Maker Club high heat"}
+    "wood": {"label": "Wood oven", "range": "300-500 C", "note": "Maker Club high heat"}
   },
   "ovenRules": {
     "neapolitan": {
       "homeHydrationDelta": 2,
       "homeSugarPercent": 1,
-      "gasSugarPercent": 0,
-      "gasOilPercent": 0,
-      "homeHydrationMaxDelta": -5,
-      "note": "Deltas home vs gas/wood. SDD table: 62% home / 60% gas (+2); the SDD prose says ~2 points LESS at home - the explicit approved table wins. +1% sugar at home, no oil/sugar for gas/wood, home hydration max ~5 points lower (all SDD est.)."
+      "woodSugarPercent": 0,
+      "woodOilPercent": 0,
+      "homeHydrationMaxDelta": 0,
+      "note": "Deltas home vs wood. SDD table: 62% home / 60% wood (+2); the SDD prose says ~2 points LESS at home - the explicit approved table wins. +1% sugar at home, no oil/sugar for wood (all SDD est.). Hydration max is 100% for both ovens, so the max delta is 0."
     }
   },
   "defaultUnits": {"value": "metric", "note": "SDD: metric by default; 'metric' or 'imperial'."},
   "rangeNarrowing": {
-    "homeHydrationMaxDelta": {"neapolitan": -5, "newyork": -3, "roman": -3, "teglia": 0},
-    "gasSugarMaxDelta": {"neapolitan": -3, "newyork": -1, "roman": -1, "teglia": -1},
+    "homeHydrationMaxDelta": {"neapolitan": 0, "newyork": 0, "roman": 0, "teglia": 0},
+    "woodSugarMaxDelta": {"neapolitan": -3, "newyork": -1, "roman": -1, "teglia": -1},
     "bigaHydrationMinDelta": 3,
     "prefermentTimeMaxH": 48,
-    "note": "How presets.json narrows slider ranges by oven and method (SDD: 'all ranges are narrowed when the oven type or method changes'). Neapolitan home -5 hydration max and gas/wood no oil or sugar (so its sugar max is 3 points below home) are SDD; all other values are estimates. Applied by hand in presets.json and checked by tests/calc.test.js."
+    "note": "How presets.json narrows slider ranges by oven and method (SDD: 'all ranges are narrowed when the oven type or method changes'). Hydration max is 100% for every preset (deltas 0). Neapolitan wood no oil or sugar (so its sugar max is 3 points below home) are SDD; all other values are estimates. Applied by hand in presets.json and checked by tests/calc.test.js."
   },
   "units": {
     "gPerOz": 28.349523125,

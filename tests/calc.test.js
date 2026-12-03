@@ -15,7 +15,7 @@ test('data files validate cleanly', () => {
 
 test('validation names file and key for a bad default', () => {
   const bad = structuredClone(data);
-  bad.presets.presets['roman.direct.home'].hydration.default = 99;
+  bad.presets.presets['roman.direct.home'].hydration.default = 101;
   const errs = C.validateData(bad);
   assert.equal(errs.length, 1);
   assert.equal(errs[0].file, 'presets.json');
@@ -24,9 +24,9 @@ test('validation names file and key for a bad default', () => {
 
 test('validation catches a missing required field', () => {
   const bad = structuredClone(data);
-  delete bad.presets.presets['teglia.biga.gas'].prefShare;
+  delete bad.presets.presets['teglia.biga.wood'].prefShare;
   const errs = C.validateData(bad);
-  assert.ok(errs.some((e) => e.key === 'presets.teglia.biga.gas.prefShare'));
+  assert.ok(errs.some((e) => e.key === 'presets.teglia.biga.wood.prefShare'));
 });
 
 test('every style x method x oven preset exists (4 x 3 x 2 = 24)', () => {
@@ -90,11 +90,11 @@ test('yeast grid: every column falls with temperature and every row with time', 
   }
 });
 
-test('4 Neapolitan x 250 g, direct, gas/wood oven (hand-checked)', () => {
+test('4 Neapolitan x 250 g, direct, wood oven (hand-checked)', () => {
   // h 60%, s 2.8%, oil 0, sugar 0, 24 h at 20 C -> IDY 0.032% (Weekend Bakery cell).
   // F = 1000 / (1 + 0.60 + 0.028 + 0.00032) = 1000 / 1.62832 = 614.130 g
   // water = 0.6 F = 368.478 g, salt = 0.028 F = 17.196 g, yeast = 0.00032 F = 0.1965 g
-  const r = C.calculate({ style: 'neapolitan', method: 'direct', oven: 'gas', yeastType: 'instant', values: {} }, data);
+  const r = C.calculate({ style: 'neapolitan', method: 'direct', oven: 'wood', yeastType: 'instant', values: {} }, data);
   near(r.totalDough, 1000, 1e-9);
   near(r.flour, 614.130, 0.001);
   near(r.water, 368.478, 0.001);
@@ -114,7 +114,7 @@ test('Neapolitan home oven: 62% hydration and 1% sugar in the flour formula', ()
 });
 
 test('fresh and active dry yeast scale from instant dry', () => {
-  const base = { style: 'neapolitan', method: 'direct', oven: 'gas', values: {} };
+  const base = { style: 'neapolitan', method: 'direct', oven: 'wood', values: {} };
   const i = C.calculate({ ...base, yeastType: 'instant' }, data);
   const f = C.calculate({ ...base, yeastType: 'fresh' }, data);
   const a = C.calculate({ ...base, yeastType: 'activeDry' }, data);
@@ -123,7 +123,7 @@ test('fresh and active dry yeast scale from instant dry', () => {
 });
 
 test('yeast strength multiplier scales yeast', () => {
-  const base = { style: 'neapolitan', method: 'direct', oven: 'gas', yeastType: 'instant' };
+  const base = { style: 'neapolitan', method: 'direct', oven: 'wood', yeastType: 'instant' };
   const r = C.calculate({ ...base, values: { yeastStrength: 0.35 } }, data);
   near(r.yeastPercent, 0.032 * 0.35, 1e-12);
 });
@@ -161,7 +161,7 @@ test('biga: preferment + final dough add up to the totals', () => {
 test('biga preferment yeast = table x tableFactor, near the SDD 1% fresh, no cap at defaults', () => {
   // 16 h at 17 C: table ~0.0934% IDY x tableFactor 3.4 x 3 (fresh) = ~0.95% fresh (SDD: about 1%).
   const caps = data.yeast.prefermentCaps.biga;
-  const r = C.calculate({ style: 'neapolitan', method: 'biga', oven: 'gas', yeastType: 'fresh', values: {} }, data);
+  const r = C.calculate({ style: 'neapolitan', method: 'biga', oven: 'wood', yeastType: 'fresh', values: {} }, data);
   near(r.preferment.yeastPercent, C.idyPercent(data.yeast, 16, 17) * caps.tableFactor * 3, 1e-12);
   assert.ok(r.preferment.yeastPercent > 0.85 && r.preferment.yeastPercent <= caps.maxFreshPercent);
   assert.deepEqual(r.warnings, []);
@@ -188,11 +188,11 @@ test('the strength slider moves biga preferment yeast (applied before the caps)'
 });
 
 test('no final-dough cap warning when a 100% biga leaves no final flour', () => {
-  const r = C.calculate({ style: 'neapolitan', method: 'biga', oven: 'gas', yeastType: 'instant',
+  const r = C.calculate({ style: 'neapolitan', method: 'biga', oven: 'wood', yeastType: 'instant',
     values: { prefShare: 100, time: 4, temp: 3 } }, data);
   near(r.finalDough.flour, 0, 1e-9);
   assert.ok(!r.warnings.includes('yeastCapped'));
-  const part = C.calculate({ style: 'neapolitan', method: 'biga', oven: 'gas', yeastType: 'instant',
+  const part = C.calculate({ style: 'neapolitan', method: 'biga', oven: 'wood', yeastType: 'instant',
     values: { prefShare: 50, time: 4, temp: 3 } }, data);
   assert.ok(part.warnings.includes('yeastCapped'));
 });
@@ -219,7 +219,7 @@ test('100% biga with low total hydration clamps instead of going negative', () =
 });
 
 test('very short cold direct ferment caps yeast and warns', () => {
-  const r = C.calculate({ style: 'neapolitan', method: 'direct', oven: 'gas', yeastType: 'instant', values: { time: 4, temp: 3 } }, data);
+  const r = C.calculate({ style: 'neapolitan', method: 'direct', oven: 'wood', yeastType: 'instant', values: { time: 4, temp: 3 } }, data);
   near(r.yeastPercent, data.yeast.maxIdyPercent.value, 1e-12);
   assert.ok(r.warnings.includes('yeastCapped'));
 });
@@ -292,8 +292,8 @@ test('formatting uses data-driven precision and non-breaking spaces', () => {
 
 test('tiny yeast amounts never show as zero', () => {
   const R = data.rules, S = C.NBSP;
-  // Neapolitan direct gas, 1 x 200 g, 24 h at 25 C, strength 0.3 -> ~0.0037 g of instant yeast.
-  const r = C.calculate({ style: 'neapolitan', method: 'direct', oven: 'gas', yeastType: 'instant',
+  // Neapolitan direct wood, 1 x 200 g, 24 h at 25 C, strength 0.3 -> ~0.0037 g of instant yeast.
+  const r = C.calculate({ style: 'neapolitan', method: 'direct', oven: 'wood', yeastType: 'instant',
     values: { pizzas: 1, ballWeight: 200, time: 24, temp: 25, yeastStrength: 0.3 } }, data);
   near(r.yeast, 0.0037, 0.0001);
   assert.equal(C.formatWeight(r.yeast, 'metric', R), `0.004${S}g`);
@@ -340,19 +340,19 @@ test('slider ranges narrow by oven and method as rules.json rangeNarrowing says'
   const N = data.rules.rangeNarrowing, P = data.presets.presets;
   for (const style of Object.keys(data.presets.styles)) {
     for (const m of Object.keys(data.presets.methods)) {
-      const home = P[`${style}.${m}.home`], gas = P[`${style}.${m}.gas`];
-      assert.equal(home.hydration.max - gas.hydration.max, N.homeHydrationMaxDelta[style], `${style}.${m} hydration`);
-      assert.equal(gas.sugar.max - home.sugar.max, N.gasSugarMaxDelta[style], `${style}.${m} sugar`);
-      for (const oven of ['home', 'gas']) {
+      const home = P[`${style}.${m}.home`], wood = P[`${style}.${m}.wood`];
+      assert.equal(home.hydration.max - wood.hydration.max, N.homeHydrationMaxDelta[style], `${style}.${m} hydration`);
+      assert.equal(wood.sugar.max - home.sugar.max, N.woodSugarMaxDelta[style], `${style}.${m} sugar`);
+      for (const oven of ['home', 'wood']) {
         const p = P[`${style}.${m}.${oven}`], direct = P[`${style}.direct.${oven}`];
         if (m === 'biga') assert.equal(p.hydration.min - direct.hydration.min, N.bigaHydrationMinDelta);
         if (m !== 'direct') assert.ok(p.time.max <= N.prefermentTimeMaxH);
       }
     }
-    // SDD: gas/wood Neapolitan gets no oil or sugar at all.
+    // SDD: wood Neapolitan gets no oil or sugar at all.
   }
   for (const m of Object.keys(data.presets.methods)) {
-    const g = P[`neapolitan.${m}.gas`];
+    const g = P[`neapolitan.${m}.wood`];
     for (const f of ['oil', 'sugar']) assert.deepEqual([g[f].min, g[f].max, g[f].default], [0, 0, 0]);
   }
 });
@@ -361,11 +361,15 @@ test('oven rules in rules.json match the presets (Neapolitan)', () => {
   const nr = data.rules.ovenRules.neapolitan;
   for (const m of Object.keys(data.presets.methods)) {
     const home = data.presets.presets[`neapolitan.${m}.home`];
-    const gas = data.presets.presets[`neapolitan.${m}.gas`];
-    assert.equal(home.hydration.default - gas.hydration.default, nr.homeHydrationDelta);
-    assert.equal(home.hydration.max - gas.hydration.max, nr.homeHydrationMaxDelta);
+    const wood = data.presets.presets[`neapolitan.${m}.wood`];
+    assert.equal(home.hydration.default - wood.hydration.default, nr.homeHydrationDelta);
+    assert.equal(home.hydration.max - wood.hydration.max, nr.homeHydrationMaxDelta);
     assert.equal(home.sugar.default, nr.homeSugarPercent);
-    assert.equal(gas.sugar.default, nr.gasSugarPercent);
-    assert.equal(gas.oil.default, nr.gasOilPercent);
+    assert.equal(wood.sugar.default, nr.woodSugarPercent);
+    assert.equal(wood.oil.default, nr.woodOilPercent);
   }
+});
+
+test('final-dough hydration max is 100% for every preset', () => {
+  for (const [k, p] of Object.entries(data.presets.presets)) assert.equal(p.hydration.max, 100, k);
 });
