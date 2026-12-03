@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pancake's Pizza Calculator</title>
+<meta name="description" content="Work out flour, water, salt and yeast for Neapolitan, New York, Roman and teglia pizza dough.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<style>
+:root {
+  --bg: #fbf7ee; --surface: #fffdf8; --cream: #f6ead2; --text: #25291f; --muted: #5d6157;
+  --line: #e4d9c3; --green: #3b5a45; --terra: #a9441f; --warn-bg: #fbe6dc; --focus: #c0532f;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171b18; --surface: #20261f; --cream: #2a3128; --text: #efe7d6; --muted: #b5b09f;
+    --line: #3a423a; --green: #9cc3a6; --terra: #ec8a63; --warn-bg: #3d2a22; --focus: #ec8a63;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.5 var(--sans); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 1.25rem 1.25rem 4rem; }
+header { display: flex; align-items: center; gap: 1rem; padding: 0.5rem 0 1.75rem; }
+header img { width: 84px; height: 84px; flex: none; }
+h1 { font: 400 clamp(1.7rem, 5vw, 2.5rem)/1.1 var(--serif); margin: 0; color: var(--green); letter-spacing: 0.01em; }
+header p { margin: 0.35rem 0 0; color: var(--muted); }
+h2 { font: 400 1.35rem/1.2 var(--serif); margin: 0 0 0.75rem; color: var(--green); }
+h3 { font: 600 0.8rem/1.2 var(--sans); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 1.25rem 0 0.4rem; }
+.layout { display: grid; gap: 2rem; }
+@media (min-width: 880px) {
+  .layout { grid-template-columns: minmax(0, 1fr) 390px; gap: 3rem; align-items: start; }
+  .results { position: sticky; top: 1.25rem; max-height: calc(100vh - 2.5rem); overflow: auto; }
+}
+fieldset { border: 0; margin: 0 0 1.5rem; padding: 0; min-width: 0; }
+legend { font: 400 1.35rem/1.2 var(--serif); color: var(--green); padding: 0; margin-bottom: 0.6rem; }
+.seg { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
+.seg .name { flex-basis: 100%; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+.seg label { position: relative; }
+.seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg label > span { display: inline-flex; align-items: center; min-height: 44px; padding: 0.45rem 1rem; border: 1.5px solid var(--line);
+  border-radius: 999px; background: var(--surface); cursor: pointer; user-select: none; }
+.seg input:checked + span { background: var(--green); border-color: var(--green); color: var(--bg); }
+.seg input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.group { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0.4rem 1.1rem 1rem; margin-bottom: 1.25rem; }
+.row { padding-top: 0.75rem; }
+.row .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.row label { font-weight: 500; }
+.row output { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--green); white-space: nowrap; }
+input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--green); cursor: pointer; background: transparent; }
+input[type=range]:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+.fixed { color: var(--muted); }
+.hint { font-size: 0.88rem; color: var(--muted); margin: 0.15rem 0 0; }
+.readout { display: flex; justify-content: space-between; gap: 1rem; padding-top: 0.75rem; border-top: 1px dashed var(--line); margin-top: 0.75rem; }
+.readout strong { color: var(--green); font-variant-numeric: tabular-nums; }
+.card { background: var(--cream); border-radius: 16px; padding: 1.25rem 1.35rem; }
+.total { font: 400 2rem/1.1 var(--serif); margin: 0; }
+.sub { color: var(--muted); margin: 0.25rem 0 0; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font: 600 0.8rem/1.2 var(--sans); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 1.1rem 0 0.35rem; }
+th, td { padding: 0.45rem 0; border-bottom: 1px solid var(--line); }
+th { text-align: left; font-weight: 500; }
+td { text-align: right; font-weight: 600; }
+td.pc { font-weight: 400; color: var(--muted); width: 5.5em; font-size: 0.9rem; }
+tr.sum th, tr.sum td { border-bottom: 0; font-weight: 700; }
+.warn { background: var(--warn-bg); color: var(--text); border-left: 4px solid var(--terra); padding: 0.6rem 0.8rem; border-radius: 6px; margin: 0.9rem 0 0; font-size: 0.92rem; }
+.note { font-size: 0.88rem; color: var(--muted); margin: 1rem 0 0; }
+.note.approx { margin: 0.75rem 0 0; }
+button { font: inherit; min-height: 44px; padding: 0.5rem 1.1rem; border-radius: 999px; border: 1.5px solid var(--green);
+  background: transparent; color: var(--green); cursor: pointer; }
+button:hover { background: var(--green); color: var(--bg); }
+#status:empty { display: none; }
+#status { background: var(--warn-bg); border-left: 4px solid var(--terra); padding: 1rem 1.2rem; border-radius: 8px; margin-bottom: 1.5rem; }
+#status code { font-size: 0.95em; }
+footer { margin-top: 3rem; color: var(--muted); font-size: 0.85rem; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="assets/logo.svg" alt="" width="84" height="84">
+    <div>
+      <h1>Pancake's Pizza Calculator</h1>
+      <p>Dough by baker's percentages, for home bakers.</p>
+    </div>
+  </header>
+
+  <div id="status" role="alert"></div>
+
+  <div class="layout" id="app" hidden>
+    <form id="inputs" aria-label="Dough settings" onsubmit="return false">
+      <fieldset>
+        <legend>Pizza</legend>
+        <div class="seg" role="radiogroup" aria-labelledby="l-style"><span class="name" id="l-style">Style</span><span id="seg-style" style="display:contents"></span></div>
+        <div class="seg" role="radiogroup" aria-labelledby="l-method"><span class="name" id="l-method">Fermentation</span><span id="seg-method" style="display:contents"></span></div>
+        <div class="seg" role="radiogroup" aria-labelledby="l-oven"><span class="name" id="l-oven">Oven</span><span id="seg-oven" style="display:contents"></span></div>
+        <div class="seg" role="radiogroup" aria-labelledby="l-units"><span class="name" id="l-units">Units</span><span id="seg-units" style="display:contents"></span></div>
+      </fieldset>
+      <div id="sliders"></div>
+      <button type="button" id="reset">Reset to preset defaults</button>
+    </form>
+
+    <section class="results" aria-labelledby="r-title">
+      <div class="card">
+        <h2 id="r-title">Ingredients</h2>
+        <div id="results"></div>
+        <p id="live" class="vh" aria-live="polite" aria-atomic="true"></p>
+        <p class="note">Yeast and fermentation values are starting points: flour and kitchen temperature vary, so adjust to taste.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>Named after Pancake, a ragdoll cat. Yeast table after Weekend Bakery; all values tunable in <code>data/</code>.</footer>
+</div>
+
+<script src="js/calc.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.PizzaCalc;
+  var STORE = 'pancakes-pizza-calculator';
+  var LABELS = {
+    pizzas: 'Number of pizzas', ballWeight: 'Dough ball weight', trayLength: 'Tray length', trayWidth: 'Tray width',
+    trays: 'Number of trays', hydration: 'Hydration', salt: 'Salt', oil: 'Oil', sugar: 'Sugar',
+    prefShare: 'Share of total flour', prefHydration: 'Preferment hydration', prefTime: 'Preferment time',
+    prefTemp: 'Preferment temperature', time: 'Time', temp: 'Temperature', yeastStrength: 'Yeast strength'
+  };
+  var UNITS = { metric: 'Metric (g, °C, cm)', imperial: 'Imperial (oz, °F, in)' };
+  var WARN = {
+    yeastCapped: function (d) { return 'This time and temperature would need more than ' + d.yeast.maxIdyPercent.value + '% instant dry yeast, so yeast is capped there. A longer or warmer fermentation suits it better.'; },
+    prefYeastCappedLow: function (d, s) { return 'Preferment yeast raised to the ' + s.method + ' minimum of ' + d.yeast.prefermentCaps[s.method].minFreshPercent + '% fresh yeast (of preferment flour).'; },
+    prefYeastCappedHigh: function (d, s) { return 'Preferment yeast limited to the ' + s.method + ' maximum of ' + d.yeast.prefermentCaps[s.method].maxFreshPercent + '% fresh yeast (of preferment flour).'; },
+    prefWaterExceedsTotal: function () { return 'The preferment would need more water than the whole dough has. Its water is limited to the total water, so the preferment is stiffer than set; lower the share or raise the hydration.'; }
+  };
+  var data, state;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function el(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === 'text') e.textContent = attrs[k]; else if (k === 'html') e.innerHTML = attrs[k]; else e.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c) e.appendChild(c); });
+    return e;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  // ------------------------------------------------------------- loading
+  function fail(html) { $('status').innerHTML = html; $('app').hidden = true; }
+
+  // Each failure kind gets its own message: only a network failure (or a page opened from
+  // disk) gets the local-server advice; a bad file is a data problem naming file and key.
+  function dataProblem(items) {
+    fail('<strong>The data files have problems:</strong><ul>' + items.map(function (e) {
+      return '<li><code>data/' + esc(e.file) + '</code>' + (e.key ? ' → <code>' + esc(e.key) + '</code>' : '') + ': ' + esc(e.message) + '</li>';
+    }).join('') + '</ul>');
+  }
+  function load() {
+    var files = ['presets', 'yeast', 'rules'];
+    Promise.all(files.map(function (f) {
+      var file = f + '.json';
+      return fetch('data/' + file, { cache: 'no-cache' }).then(function (r) {
+        if (!r.ok) return { problem: { file: file, message: 'the server answered HTTP ' + r.status + ' (is the file deployed next to index.html?)' } };
+        return r.text().then(function (t) {
+          try { return { json: JSON.parse(t) }; } catch (e) { return { problem: { file: file, message: 'is not valid JSON (' + e.message + ')' } }; }
+        });
+      }, function (e) { e.network = true; throw e; });
+    })).then(function (res) {
+      var problems = res.filter(function (x) { return x.problem; }).map(function (x) { return x.problem; });
+      if (problems.length) { dataProblem(problems); return; }
+      data = { presets: res[0].json, yeast: res[1].json, rules: res[2].json };
+      var errs;
+      try { errs = C.validateData(data); } catch (e) { errs = [{ file: '(one of the files)', message: 'validation stopped: ' + e.message }]; }
+      if (errs.length) { dataProblem(errs); return; }
+      try { start(); } catch (e) { dataProblem([{ file: '(one of the files)', message: 'the page could not start with this data: ' + e.message }]); }
+    }, function (e) {
+      var local = location.protocol === 'file:';
+      fail('<strong>Could not load the data files.</strong> ' + (local
+        ? 'Browsers block loading files when the page is opened straight from disk. '
+        : 'The network request failed (' + esc(e.message) + '). ') +
+        'Run a small local server in the project folder, for example <code>python3 -m http.server</code>, then open <code>http://localhost:8000</code>.');
+    });
+  }
+
+  // --------------------------------------------------------------- state
+  function defaults() {
+    var d = data.presets.defaultSelection;
+    return { style: d.style, method: d.method, oven: d.oven, units: data.rules.defaultUnits.value, yeastType: data.yeast.defaultType.value, values: {}, yeastStrength: data.yeast.strength.default };
+  }
+  function preset() { return data.presets.presets[C.presetKey(state.style, state.method, state.oven)]; }
+  function inRange(x, sl) { return typeof x === 'number' && isFinite(x) && x >= sl.min && x <= sl.max; }
+
+  function restore() {
+    var s = defaults(), saved;
+    try { saved = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { saved = null; }
+    if (!saved || typeof saved !== 'object') return s;
+    var P = data.presets;
+    if (P.styles[saved.style]) s.style = saved.style;
+    if (P.methods[saved.method]) s.method = saved.method;
+    if (P.ovens[saved.oven]) s.oven = saved.oven;
+    if (UNITS[saved.units]) s.units = saved.units;
+    if (data.yeast.types[saved.yeastType]) s.yeastType = saved.yeastType;
+    if (inRange(saved.yeastStrength, data.yeast.strength)) s.yeastStrength = saved.yeastStrength;
+    var p = P.presets[C.presetKey(s.style, s.method, s.oven)];
+    if (saved.values && typeof saved.values === 'object') {
+      Object.keys(p).forEach(function (k) { if (inRange(saved.values[k], p[k])) s.values[k] = saved.values[k]; });
+    }
+    return s;
+  }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { /* storage may be off */ } }
+
+  // ------------------------------------------------------------ controls
+  function segment(id, name, options, current, onPick) {
+    var box = $(id); box.textContent = '';
+    Object.keys(options).forEach(function (k) {
+      var input = el('input', { type: 'radio', name: name, value: k });
+      input.checked = k === current;
+      input.addEventListener('change', function () { onPick(k); });
+      box.appendChild(el('label', {}, [input, el('span', { text: options[k] })]));
+    });
+  }
+
+  function unitLabel(kind) {
+    var imp = state.units === 'imperial', S = C.NBSP;
+    return { weight: S + (imp ? 'oz' : 'g'), length: S + (imp ? 'in' : 'cm'), temp: S + (imp ? '°F' : '°C'), percent: '%', hours: S + 'h' }[kind] || '';
+  }
+  // Formats a display-unit number at the step's precision.
+  function showDisplay(kind, v, step) {
+    var s = v.toFixed(C.decimalsOf(step));
+    return kind === 'factor' ? '×' + s : s + unitLabel(kind);
+  }
+  // Formats a metric value as the slider with this metric range shows it (same rounding as the thumb).
+  function showValue(key, metric, sl) {
+    var kind = C.KINDS[key], r = C.displayRange(sl, kind, state.units, data.rules);
+    return showDisplay(kind, C.sliderDisplayValue(metric, r, kind, state.units, data.rules), r.step);
+  }
+  // Formats a metric value (not tied to a slider position) with the slider's display step precision.
+  function showPlain(key, metric, sl) {
+    var kind = C.KINDS[key], r = C.displayRange(sl, kind, state.units, data.rules);
+    return showDisplay(kind, C.toDisplay(metric, kind, state.units, data.rules), r.step);
+  }
+
+  function sliderRow(key, sl, current, onChange) {
+    var kind = C.KINDS[key];
+    var id = 'in-' + key;
+    if (sl.min === sl.max) {
+      return el('div', { class: 'row' }, [el('div', { class: 'top' }, [
+        el('span', { text: LABELS[key] }), el('span', { class: 'fixed', text: showPlain(key, sl.min, sl) + ' (fixed)' })])]);
+    }
+    var r = C.displayRange(sl, kind, state.units, data.rules);
+    var out = el('output', { for: id, id: 'out-' + key });
+    var input = el('input', { type: 'range', id: id, min: r.min, max: r.max, step: r.step });
+    // The label shows exactly the number the input holds, so thumb and label agree.
+    input.value = C.sliderDisplayValue(current, r, kind, state.units, data.rules);
+    out.textContent = showDisplay(kind, Number(input.value), r.step);
+    input.setAttribute('aria-valuetext', out.textContent);
+    var hint = (kind === 'temp') ? el('p', { class: 'hint', id: 'hint-' + key }) : null;
+    function setHint(m) {
+      if (!hint) return;
+      var a = data.yeast.approximateRange;
+      hint.hidden = !C.isApproximate(data.yeast, m);
+      hint.textContent = 'Approximate: there is no published yeast data between ' + showPlain(key, a.minC, sl) + ' and ' + showPlain(key, a.maxC, sl) + ', so yeast here is interpolated.';
+    }
+    setHint(current);
+    input.addEventListener('input', function () {
+      var m = C.fromDisplay(Number(input.value), kind, state.units, data.rules);
+      m = Math.min(sl.max, Math.max(sl.min, m));
+      out.textContent = showDisplay(kind, Number(input.value), r.step);
+      input.setAttribute('aria-valuetext', out.textContent);
+      setHint(m);
+      onChange(m);
+    });
+    return el('div', { class: 'row' }, [
+      el('div', { class: 'top' }, [el('label', { for: id, text: LABELS[key] }), out]), input, hint]);
+  }
+
+  function group(title, rows) {
+    return el('fieldset', { class: 'group' }, [el('legend', { class: 'vh', text: title }), el('h3', { text: title, 'aria-hidden': 'true' })].concat(rows));
+  }
+
+  function buildSliders() {
+    var p = preset(), box = $('sliders'), pref = state.method !== 'direct';
+    box.textContent = '';
+    function rows(keys) {
+      return keys.map(function (k) {
+        var cur = k in state.values ? state.values[k] : p[k].default;
+        return sliderRow(k, p[k], cur, function (m) { state.values[k] = m; update(); });
+      });
+    }
+    box.appendChild(group(C.isTray(p) ? 'Trays' : 'Pizzas', rows(C.isTray(p) ? ['trays', 'trayLength', 'trayWidth'] : ['pizzas', 'ballWeight'])));
+    box.appendChild(group('Dough (% of flour)', rows(['hydration', 'salt', 'oil', 'sugar'])));
+    if (pref) box.appendChild(group(data.presets.methods[state.method] + ' (preferment)', rows(['prefShare', 'prefHydration', 'prefTime', 'prefTemp'])));
+    box.appendChild(group(pref ? 'Final dough fermentation' : 'Fermentation', rows(['time', 'temp'])));
+
+    var typeSeg = el('div', { class: 'seg', role: 'radiogroup', 'aria-labelledby': 'l-ytype' }, [el('span', { class: 'name', id: 'l-ytype', text: 'Yeast type' }), el('span', { id: 'seg-ytype', style: 'display:contents' })]);
+    var strength = sliderRow('yeastStrength', data.yeast.strength, state.yeastStrength, function (m) { state.yeastStrength = m; update(); });
+    var readout = el('div', { class: 'readout' }, [el('span', { text: 'Yeast (from time and temperature)' }), el('strong', { id: 'yeast-pct' })]);
+    var g = group('Yeast', [typeSeg, strength, el('p', { class: 'note', text: showDisplay('factor', data.yeast.strength.default, data.yeast.strength.step) + ' follows the Weekend Bakery table; lower values move towards the AVPN level.' }), readout]);
+    box.appendChild(g);
+    var types = {};
+    Object.keys(data.yeast.types).forEach(function (k) { types[k] = data.yeast.types[k].label; });
+    segment('seg-ytype', 'ytype', types, state.yeastType, function (k) { state.yeastType = k; update(); });
+  }
+
+  function buildAll() {
+    var P = data.presets;
+    function pick(field) { return function (k) { state[field] = k; if (field !== 'units') state.values = {}; buildSliders(); update(); }; }
+    segment('seg-style', 'style', P.styles, state.style, pick('style'));
+    segment('seg-method', 'method', P.methods, state.method, pick('method'));
+    segment('seg-oven', 'oven', P.ovens, state.oven, pick('oven'));
+    segment('seg-units', 'units', UNITS, state.units, pick('units'));
+    buildSliders();
+  }
+
+  // ------------------------------------------------------------- results
+  // One short summary for screen readers, sent once the slider has settled (not per input event).
+  var liveTimer;
+  function announce(text) {
+    clearTimeout(liveTimer);
+    liveTimer = setTimeout(function () { $('live').textContent = text; }, 700);
+  }
+  function update() {
+    var r = C.calculate({ style: state.style, method: state.method, oven: state.oven, yeastType: state.yeastType,
+      values: Object.assign({}, state.values, { yeastStrength: state.yeastStrength }) }, data);
+    var R = data.rules, u = state.units;
+    var W = function (g) { return C.formatWeight(g, u, R); };
+    var PC = function (g, base) { return base > 0 ? C.formatPercent(g / base * 100, R) : ''; };
+    var yLabel = 'Yeast (' + data.yeast.types[r.yeastType].label.toLowerCase() + ')';
+    // base: flour the percentages refer to (0 = no percentage column values).
+    function table(caption, rows, sum, base) {
+      var body = rows.filter(function (x) { return x && !(x.opt && x.g < 1e-9); }).map(function (x) {
+        return '<tr><th scope="row">' + esc(x.n) + '</th><td>' + W(x.g) + '</td><td class="pc">' + (x.p === false ? '' : PC(x.g, base)) + '</td></tr>';
+      }).join('');
+      if (sum) body += '<tr class="sum"><th scope="row">' + esc(sum.n) + '</th><td>' + W(sum.g) + '</td><td class="pc"></td></tr>';
+      return '<table><caption>' + esc(caption) + '</caption>' + body + '</table>';
+    }
+    var p = preset();
+    var what;
+    if (C.isTray(p)) {
+      var len = function (k) { return showValue(k, k in state.values ? state.values[k] : p[k].default, p[k]); };
+      what = r.pieces + (r.pieces === 1 ? ' tray' : ' trays') + ', ' + len('trayLength') + ' × ' + len('trayWidth') + ', ' + W(r.pieceWeight) + ' each';
+    } else {
+      what = r.pieces + (r.pieces === 1 ? ' pizza' : ' pizzas') + ' × ' + W(r.pieceWeight);
+    }
+    var html = '<p class="total">' + W(r.totalDough) + '</p><p class="sub">Total dough · ' + esc(what) + '</p>';
+    // Warnings go straight under the total so they are visible without scrolling the panel.
+    var warns = r.warnings.filter(function (w, i, a) { return a.indexOf(w) === i && WARN[w]; });
+    warns.forEach(function (w) { html += '<p class="warn">' + esc(WARN[w](data, state)) + '</p>'; });
+    var tempSl = { min: data.yeast.approximateRange.minC, max: data.yeast.approximateRange.maxC, step: 1 };
+    if (r.approximate) html += '<p class="note approx">Yeast is approximate for temperatures between ' + esc(showPlain('temp', tempSl.min, tempSl)) + ' and ' + esc(showPlain('temp', tempSl.max, tempSl)) + ' (no published data there).</p>';
+    if (r.preferment) {
+      var pf = r.preferment, fd = r.finalDough;
+      html += table(data.presets.methods[state.method] + ' (preferment)', [
+        { n: 'Flour', g: pf.flour }, { n: 'Water', g: pf.water }, { n: yLabel, g: pf.yeast }
+      ], { n: 'Preferment', g: pf.total }, pf.flour);
+      html += table('Final dough', [
+        { n: 'All of the ' + data.presets.methods[state.method].toLowerCase(), g: fd.preferment, p: false },
+        { n: 'Flour', g: fd.flour, opt: 1 }, { n: 'Water', g: fd.water, opt: 1 }, { n: 'Salt', g: fd.salt, opt: 1 },
+        { n: yLabel, g: fd.yeast, opt: 1 }, { n: 'Oil', g: fd.oil, opt: 1 }, { n: 'Sugar', g: fd.sugar, opt: 1 }
+      ], { n: 'Total dough', g: fd.total }, 0);
+    }
+    html += table(r.preferment ? 'Totals' : 'Ingredients', [
+      { n: 'Flour', g: r.flour }, { n: 'Water', g: r.water }, { n: 'Salt', g: r.salt }, { n: yLabel, g: r.yeast },
+      { n: 'Oil', g: r.oil, opt: 1 }, { n: 'Sugar', g: r.sugar, opt: 1 }
+    ], { n: 'Total dough', g: r.totalDough }, r.flour);
+    $('results').innerHTML = html;
+    announce('Total dough ' + W(r.totalDough) + ': flour ' + W(r.flour) + ', water ' + W(r.water) + ', salt ' + W(r.salt) + ', ' + yLabel.toLowerCase() + ' ' + W(r.yeast) +
+      (warns.length ? '. ' + warns.length + (warns.length === 1 ? ' warning' : ' warnings') + ' shown.' : '.'));
+
+    var yp = $('yeast-pct');
+    if (yp) {
+      var t = C.formatPercent(r.yeastPercent, R) + ' of flour';
+      if (r.preferment) t += ' (preferment ' + C.formatPercent(r.preferment.yeastPercent, R) + ' of its flour)';
+      yp.textContent = t;
+    }
+    save();
+  }
+
+  function start() {
+    state = restore();
+    $('status').textContent = '';
+    $('app').hidden = false;
+    buildAll();
+    update();
+    $('reset').addEventListener('click', function () {
+      state.values = {};
+      state.yeastStrength = data.yeast.strength.default;
+      state.yeastType = data.yeast.defaultType.value;
+      buildSliders();
+      update();
+    });
+  }
+
+  load();
+})();
+</script>
+</body>
+</html>

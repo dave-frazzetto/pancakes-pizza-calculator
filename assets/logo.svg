@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Pancake's Pizza Calculator logo: a ragdoll cat baker">
+  <defs><path id="arcT" d="M60,200 A140,140 0 0 1 340,200"/><path id="arcB" d="M50,200 A150,150 0 0 0 350,200"/></defs>
+  <circle cx="200" cy="200" r="190" fill="#f6ead2" stroke="#3b5a45" stroke-width="8"/>
+  <circle cx="200" cy="200" r="172" fill="none" stroke="#c0532f" stroke-width="3"/>
+  <text font-family="Georgia,serif" font-weight="bold" font-size="30" fill="#3b5a45" letter-spacing="3" text-anchor="middle"><textPath href="#arcT" startOffset="50%">PANCAKE'S</textPath></text>
+  <text font-family="Georgia,serif" font-weight="bold" font-size="26" fill="#c0532f" letter-spacing="3" text-anchor="middle"><textPath href="#arcB" startOffset="50%">PIZZA CALCULATOR</textPath></text>
+  <g transform="translate(200,188) scale(0.8) translate(-200,-200)">
+<!-- tail -->
+  <path d="M285,330 C350,320 350,240 318,225" fill="none" stroke="#6d5a4c" stroke-width="22" stroke-linecap="round"/>
+  <!-- body / apron -->
+  <path d="M130,340 C130,270 160,240 200,240 C240,240 270,270 270,340 Z" fill="#fbf6ea" stroke="#3b5a45" stroke-width="5"/>
+  <path d="M158,340 L166,268 Q200,282 234,268 L242,340 Z" fill="#c0532f" stroke="#3b5a45" stroke-width="4"/>
+  <rect x="184" y="296" width="32" height="22" rx="4" fill="#f6ead2" stroke="#3b5a45" stroke-width="3"/>
+  <ellipse cx="160" cy="342" rx="22" ry="12" fill="#fff" stroke="#3b5a45" stroke-width="4"/>
+  <ellipse cx="240" cy="342" rx="22" ry="12" fill="#fff" stroke="#3b5a45" stroke-width="4"/>
+  <!-- ears -->
+  <path d="M138,176 L146,118 L184,152 Z" fill="#6d5a4c" stroke="#3b5a45" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M262,176 L254,118 L216,152 Z" fill="#6d5a4c" stroke="#3b5a45" stroke-width="4" stroke-linejoin="round"/>
+  <!-- head -->
+  <ellipse cx="200" cy="198" rx="68" ry="58" fill="#fbf6ea" stroke="#3b5a45" stroke-width="5"/>
+  <!-- darker mask around eyes -->
+  <ellipse cx="176" cy="192" rx="22" ry="19" fill="#d8c8b4"/>
+  <ellipse cx="224" cy="192" rx="22" ry="19" fill="#d8c8b4"/>
+  <!-- eyes -->
+  <ellipse cx="176" cy="192" rx="12" ry="13" fill="#4a90d9" stroke="#3b5a45" stroke-width="3"/>
+  <ellipse cx="224" cy="192" rx="12" ry="13" fill="#4a90d9" stroke="#3b5a45" stroke-width="3"/>
+  <ellipse cx="176" cy="193" rx="4.5" ry="8" fill="#1d2a33"/><ellipse cx="224" cy="193" rx="4.5" ry="8" fill="#1d2a33"/>
+  <circle cx="179" cy="187" r="2.5" fill="#fff"/><circle cx="227" cy="187" r="2.5" fill="#fff"/>
+  <!-- nose, mouth, whiskers -->
+  <path d="M192,212 L208,212 L200,222 Z" fill="#e59a9a" stroke="#3b5a45" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M200,222 Q200,232 190,232 M200,222 Q200,232 210,232" fill="none" stroke="#3b5a45" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M150,214 L118,208 M150,222 L120,226 M250,214 L282,208 M250,222 L280,226" stroke="#3b5a45" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- baker hat -->
+  <path d="M152,150 C128,148 126,110 152,106 C150,80 188,70 200,86 C212,70 250,80 248,106 C274,110 272,148 248,150 Z" fill="#fff" stroke="#3b5a45" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="152" y="140" width="96" height="14" rx="4" fill="#c0532f" stroke="#3b5a45" stroke-width="4"/>
+  <path d="M144,152 L116,112 L164,138 Z" fill="#6d5a4c" stroke="#3b5a45" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M256,152 L284,112 L236,138 Z" fill="#6d5a4c" stroke="#3b5a45" stroke-width="4" stroke-linejoin="round"/>
+</g>
+</svg>

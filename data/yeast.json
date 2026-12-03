@@ -1,0 +1,130 @@
+{
+  "note": "Yeast model. 'grid' is instant dry yeast (IDY) as % of flour for one bulk fermentation, by temperature (rows) and time in hours ('times'). Interpolated in log space: log(yeast) vs log(time), and log(yeast) vs temperature. Cell notes: 'WB' = Weekend Bakery table (weekendbakery.com, 'A pizza adventure part II: new 24h dough recipe'); 'estimate' = filled from the nearest published cell in the same row with time exponent timeExponent. 25 C / 48 h is the geometric mean of 24 C and 26 C (0.004 and 0.00316) so yeast keeps falling as temperature rises, and 25 C / 72 h follows from it with timeExponent; every column must fall with temperature and every row with time (checked by tests). The SDD lists rows 4,6,8,18,20,23,25,28 C; every published row is kept because it only adds real data.",
+  "times": [4, 6, 8, 12, 18, 24, 36, 48, 72],
+  "grid": [
+    {
+      "tempC": 4,
+      "idy": [7.88, 4.47, 2.99, 1.69, 0.96, 0.64, 0.384, 0.256, 0.145],
+      "notes": ["estimate", "estimate", "estimate", "estimate", "WB", "WB", "WB", "WB", "estimate"]
+    },
+    {
+      "tempC": 5,
+      "idy": [6.83, 3.87, 2.59, 1.47, 0.832, 0.576, 0.32, 0.224, 0.127],
+      "notes": ["estimate", "estimate", "estimate", "estimate", "WB", "WB", "WB", "WB", "estimate"]
+    },
+    {
+      "tempC": 6,
+      "idy": [5.26, 2.98, 1.99, 1.13, 0.64, 0.448, 0.256, 0.192, 0.109],
+      "notes": ["estimate", "estimate", "estimate", "estimate", "WB", "WB", "WB", "WB", "estimate"]
+    },
+    {
+      "tempC": 7,
+      "idy": [3.87, 2.2, 1.47, 0.832, 0.521, 0.32, 0.192, 0.128, 0.0726],
+      "notes": ["estimate", "estimate", "estimate", "WB", "WB", "WB", "WB", "WB", "estimate"]
+    },
+    {
+      "tempC": 8,
+      "idy": [3.28, 1.86, 1.24, 0.704, 0.384, 0.256, 0.16, 0.096, 0.0544],
+      "notes": ["estimate", "estimate", "estimate", "WB", "WB", "WB", "WB", "WB", "estimate"]
+    },
+    {
+      "tempC": 18,
+      "idy": [0.512, 0.32, 0.192, 0.128, 0.064, 0.048, 0.024, 0.016, 0.00907],
+      "notes": ["WB", "WB", "WB", "WB", "WB", "WB", "WB", "WB", "estimate"]
+    },
+    {
+      "tempC": 19,
+      "idy": [0.448, 0.256, 0.16, 0.096, 0.056, 0.04, 0.02, 0.014, 0.00794],
+      "notes": ["WB", "WB", "WB", "WB", "WB", "WB", "WB", "WB", "estimate"]
+    },
+    {
+      "tempC": 20,
+      "idy": [0.32, 0.192, 0.128, 0.08, 0.048, 0.032, 0.016, 0.012, 0.0068],
+      "notes": ["WB", "WB", "WB", "WB", "WB", "WB", "WB", "WB", "estimate"]
+    },
+    {
+      "tempC": 21,
+      "idy": [0.256, 0.16, 0.096, 0.056, 0.032, 0.024, 0.012, 0.01, 0.00567],
+      "notes": ["WB", "WB", "WB", "WB", "WB", "WB", "WB", "WB", "estimate"]
+    },
+    {
+      "tempC": 22,
+      "idy": [0.224, 0.128, 0.08, 0.048, 0.024, 0.018, 0.01, 0.006, 0.0034],
+      "notes": ["WB", "WB", "WB", "WB", "WB", "WB", "WB", "WB", "estimate"]
+    },
+    {
+      "tempC": 23,
+      "idy": [0.192, 0.096, 0.064, 0.04, 0.022, 0.016, 0.009, 0.005, 0.00283],
+      "notes": ["WB", "WB", "WB", "WB", "WB", "WB", "WB", "WB", "estimate"]
+    },
+    {
+      "tempC": 24,
+      "idy": [0.16, 0.08, 0.056, 0.032, 0.02, 0.013, 0.007, 0.004, 0.00227],
+      "notes": ["WB", "WB", "WB", "WB", "WB", "WB", "WB", "WB", "estimate"]
+    },
+    {
+      "tempC": 25,
+      "idy": [0.128, 0.064, 0.048, 0.024, 0.016, 0.01, 0.006, 0.00356, 0.00202],
+      "notes": ["WB", "WB", "WB", "WB", "WB", "WB", "WB", "estimate", "estimate"]
+    },
+    {
+      "tempC": 26,
+      "idy": [0.096, 0.056, 0.04, 0.022, 0.0125, 0.00834, 0.00473, 0.00316, 0.00179],
+      "notes": ["WB", "WB", "WB", "WB", "estimate", "estimate", "estimate", "estimate", "estimate"]
+    },
+    {
+      "tempC": 27,
+      "idy": [0.09, 0.048, 0.032, 0.0181, 0.0103, 0.00687, 0.0039, 0.0026, 0.00148],
+      "notes": ["WB", "WB", "WB", "estimate", "estimate", "estimate", "estimate", "estimate", "estimate"]
+    },
+    {
+      "tempC": 28,
+      "idy": [0.064, 0.04, 0.024, 0.0136, 0.00771, 0.00516, 0.00292, 0.00195, 0.00111],
+      "notes": ["WB", "WB", "WB", "estimate", "estimate", "estimate", "estimate", "estimate", "estimate"]
+    }
+  ],
+  "extrapolation": {
+    "timeExponent": 1.4,
+    "tempHalvingC": 3.3,
+    "note": "Outside the grid: yeast scales with time^-timeExponent and halves every tempHalvingC warmer (SDD 'Time and temperature maths': exponent 1.3-1.5, halves per 3.0-3.3 C)."
+  },
+  "approximateRange": {"minC": 8, "maxC": 18, "note": "No published data between 8 and 18 C; interpolated, shown as approximate (SDD)."},
+  "maxIdyPercent": {"value": 2.0, "note": "estimate: computed IDY above this is capped and a warning shown (e.g. very short cold ferments)."},
+  "types": {
+    "instant": {"label": "Instant dry", "factor": 1, "note": "Table is in instant dry yeast."},
+    "fresh": {"label": "Fresh", "factor": 3, "note": "SDD: fresh = 3 x instant dry (AVPN: dry is one third of fresh)."},
+    "activeDry": {
+      "label": "Active dry",
+      "factor": 1.3,
+      "note": "SDD 'Time and temperature maths': active dry = 1.3 x instant. Conflicts with the SDD's earlier line (fresh is about 2.5 x active dry, i.e. active dry = 1.2 x instant); the later, more specific value is used."
+    }
+  },
+  "defaultType": {"value": "instant", "note": "estimate: matches the table's own unit."},
+  "strength": {
+    "default": 1,
+    "min": 0.3,
+    "max": 1.5,
+    "step": 0.05,
+    "note": "Yeast strength multiplier. 1 = Weekend Bakery level. AVPN examples work out to 2-3x less yeast (~0.35-0.5), so the low end reaches AVPN level (SDD)."
+  },
+  "finalDoughReduction": {
+    "value": 0.4,
+    "min": 0.33,
+    "max": 0.5,
+    "note": "Biga/poolish: final-dough yeast = direct yeast for the final time and temperature, on the final-dough flour, cut by this fraction. SDD: cut by about one third to one half (Weekend Bakery poolish)."
+  },
+  "prefermentCaps": {
+    "biga": {
+      "tableFactor": 3.4,
+      "minFreshPercent": 0.2,
+      "maxFreshPercent": 1.0,
+      "note": "Biga yeast = table(preferment time, temperature) x tableFactor x strength, then kept within [minFreshPercent, maxFreshPercent] fresh yeast % of preferment flour. tableFactor 3.4 is an estimate: a stiff ~50% biga ferments much slower than the table's dough, and 3.4 makes the SDD default 16 h at 17 C land near the SDD 'about 1% fresh (0.33% instant)' (Stadler Made biga) at strength 1. Max 1.0: SDD. Min 0.2: estimate, a guard only."
+    },
+    "poolish": {
+      "tableFactor": 1,
+      "minFreshPercent": 0.1,
+      "maxFreshPercent": 2.0,
+      "note": "Poolish yeast = table x tableFactor x strength, kept within these fresh yeast % of preferment flour. tableFactor 1 (estimate): a liquid poolish ferments like the table dough. SDD: about 0.1% fresh for 12-24 h, up to 2% for 2 h (Weekend Bakery poolish)."
+    }
+  }
+}

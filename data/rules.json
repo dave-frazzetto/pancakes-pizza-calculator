@@ -1,0 +1,45 @@
+{
+  "note": "Fixed constants and oven rules. Oven rules are already applied in presets.json (they are explicit per oven); they are recorded here and checked by tests/calc.test.js so the two files stay in step.",
+  "teglia": {"doughDensity": 0.65, "note": "g of dough per cm2 of tray. SDD estimate for a 2.5-3 cm tall baked teglia (40 x 30 cm -> 780 g). No slider."},
+  "flourFormula": {
+    "note": "F = total dough / (1 + hydration + salt + yeast + oil + sugar). The SDD formula omits sugar, but sugar is an ingredient, so it is included."
+  },
+  "ovens": {
+    "home": {"label": "Home oven", "range": "150-300 C", "note": "Maker Club low heat"},
+    "gas": {"label": "Gas / wood oven", "range": "300-500 C", "note": "Maker Club high heat"}
+  },
+  "ovenRules": {
+    "neapolitan": {
+      "homeHydrationDelta": 2,
+      "homeSugarPercent": 1,
+      "gasSugarPercent": 0,
+      "gasOilPercent": 0,
+      "homeHydrationMaxDelta": -5,
+      "note": "Deltas home vs gas/wood. SDD table: 62% home / 60% gas (+2); the SDD prose says ~2 points LESS at home - the explicit approved table wins. +1% sugar at home, no oil/sugar for gas/wood, home hydration max ~5 points lower (all SDD est.)."
+    }
+  },
+  "defaultUnits": {"value": "metric", "note": "SDD: metric by default; 'metric' or 'imperial'."},
+  "rangeNarrowing": {
+    "homeHydrationMaxDelta": {"neapolitan": -5, "newyork": -3, "roman": -3, "teglia": 0},
+    "gasSugarMaxDelta": {"neapolitan": -3, "newyork": -1, "roman": -1, "teglia": -1},
+    "bigaHydrationMinDelta": 3,
+    "prefermentTimeMaxH": 48,
+    "note": "How presets.json narrows slider ranges by oven and method (SDD: 'all ranges are narrowed when the oven type or method changes'). Neapolitan home -5 hydration max and gas/wood no oil or sugar (so its sugar max is 3 points below home) are SDD; all other values are estimates. Applied by hand in presets.json and checked by tests/calc.test.js."
+  },
+  "units": {
+    "gPerOz": 28.349523125,
+    "ozPerLb": 16,
+    "cmPerIn": 2.54,
+    "fPerC": 1.8,
+    "fOffset": 32,
+    "lbThresholdOz": 32,
+    "imperialSteps": {"weight": 0.1, "length": 0.1, "temp": 1},
+    "note": "Exact conversion factors. Imperial weights at or above lbThresholdOz show as lb + oz (estimate). imperialSteps are slider steps in oz, inches and F (estimate; fine enough that a metric value converted to imperial sits close to a step). Imperial slider ranges snap inwards to the step so the thumb never sits outside the metric range."
+  },
+  "rounding": {
+    "g": [{"below": 0.1, "decimals": 3}, {"below": 10, "decimals": 2}, {"below": 100, "decimals": 1}, {"below": null, "decimals": 0}],
+    "oz": [{"below": 0.01, "decimals": 4}, {"below": 1, "decimals": 3}, {"below": 10, "decimals": 2}, {"below": null, "decimals": 1}],
+    "percent": [{"below": 1, "decimals": 3}, {"below": 10, "decimals": 2}, {"below": null, "decimals": 1}],
+    "note": "Display decimals by size (first row whose 'below' is larger than the value; null = no limit). Small quantities like yeast get more precision (estimate). The last row must have below: null. A positive amount that still rounds to zero shows as \"< 0.001 g\". lb + oz takes its decimals from the whole oz value."
+  }
+}
